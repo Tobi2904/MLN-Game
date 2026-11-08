@@ -578,7 +578,7 @@ class Game {
       p.lockUntil = this.now + hold + C.QUESTION.wrongLockout;
     }
     a.releaseAt = this.now + hold;
-    this.emitTo(p, 'qr', { correct, ci, choice, gain, explain: a.q.explain, hold: r1(hold), timeout: choice < 0 });
+    this.emitTo(p, 'qr', { correct, ci, choice, gain, explain: a.q.explain, hold: r1(hold), timeout: choice < 0, shield: C.QUESTION.releaseShield });
     this.sendMe(p);
   }
 

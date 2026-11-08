@@ -17,6 +17,12 @@ const path = require('path');
 })();
 
 const num = (v, d) => (v !== undefined && v !== '' && Number.isFinite(+v) ? +v : d);
+const env = (k, d, min, max) => Math.min(max, Math.max(min, num(process.env[k], d)));
+
+// Các thông số chỉnh được trong .env (xem .env.example). Giá trị ngoài khoảng cho phép sẽ bị kẹp lại.
+const MAP_SIZE = Math.round(env('MAP_SIZE', 2400, 1200, 4000));
+const MAP_SCALE = MAP_SIZE / 2400; // vòng bo co giãn theo bản đồ
+const ORB_DENSITY = env('ORB_DENSITY', 1, 0.3, 3);
 
 module.exports = {
   PORT: num(process.env.PORT, 3000),
@@ -26,20 +32,20 @@ module.exports = {
   MAX_PLAYERS: num(process.env.MAX_PLAYERS, 80),
 
   TICK_RATE: 20, // số lần cập nhật / giây
-  MAP_SIZE: 2400,
+  MAP_SIZE,
   DEFAULT_MINUTES: 15,
 
-  RESPAWN_WINDOW_FRAC: 0.2, // 20% đầu trận (3 phút / 15 phút) chết được hồi sinh
-  RESPAWN_DELAY: 3, // giây
-  RESPAWN_KEEP_XP: 0.5, // hồi sinh giữ lại 50% XP
-  SPAWN_SHIELD: 3, // giây bất tử khi vừa xuất hiện
+  RESPAWN_WINDOW_FRAC: env('RESPAWN_WINDOW', 0.2, 0, 1), // 20% đầu trận (3 phút / 15 phút) chết được hồi sinh
+  RESPAWN_DELAY: env('RESPAWN_DELAY', 3, 1, 15), // giây
+  RESPAWN_KEEP_XP: env('RESPAWN_KEEP_XP', 0.5, 0, 1), // hồi sinh giữ lại 50% XP
+  SPAWN_SHIELD: env('SPAWN_SHIELD', 3, 0, 10), // giây bất tử khi vừa xuất hiện
   FINALE_SEC: num(process.env.FINALE_SEC, 6), // màn ăn mừng người thắng trước khi hiện bảng xếp hạng
 
   PLAYER: {
     baseRadius: 22,
     radiusPerLevel: 2.2,
-    baseSword: 42,
-    swordPerLevel: 13,
+    baseSword: env('SWORD_BASE', 28, 10, 80), // độ dài kiếm lúc cấp 1 (tính từ mép thân)
+    swordPerLevel: env('SWORD_PER_LEVEL', 13, 0, 30), // mỗi cấp kiếm dài thêm
     baseSpeed: 230,
     speedPerLevel: 6,
     minSpeed: 160,
@@ -64,23 +70,23 @@ module.exports = {
     maxStreakBonus: 30,
     holdCorrect: 1.1, // giây hiển thị kết quả (vẫn được bảo vệ)
     holdWrong: 2.6,
-    releaseShield: 0.8, // giây bất tử sau khi đóng câu hỏi
+    releaseShield: env('ANSWER_SHIELD', 3, 0, 10), // giây bất tử sau khi đóng câu hỏi (tấn công thì mất)
     wrongLockout: 3, // trả lời sai: không nhặt được câu hỏi trong X giây
     orbRadius: 18,
     noQuestionXp: 20, // nếu chưa nạp câu hỏi nào
   },
 
   KILL: {
-    minXp: 40,
+    minXp: env('KILL_MIN_XP', 20, 0, 200), // XP tối thiểu khi hạ gục (câu đúng được 40)
     stealFrac: 0.4, // hạ gục ai thì hút 40% XP của người đó
   },
 
   ORBS: {
-    base: 8,
-    perPlayer: 1.3,
-    areaPer: 25000, // tối đa 1 quả cầu / 25.000 đơn vị diện tích bo
+    base: 8 * ORB_DENSITY,
+    perPlayer: 1.3 * ORB_DENSITY,
+    areaPer: 25000 / ORB_DENSITY, // tối đa 1 quả cầu / 25.000 đơn vị diện tích bo
     min: 3,
-    max: 90,
+    max: Math.round(90 * ORB_DENSITY),
   },
 
   ZONE: {
@@ -88,14 +94,14 @@ module.exports = {
     dpsMax: 30, // cuối trận
     // Mốc thời gian theo tỉ lệ thời lượng trận. Hai mốc liền nhau cùng bán kính = bo đứng yên.
     keyframes: [
-      { at: 0.0, r: 1700 },
-      { at: 0.2, r: 1700 },
-      { at: 0.4, r: 900 },
-      { at: 0.5, r: 900 },
-      { at: 0.7, r: 420 },
-      { at: 0.78, r: 420 },
-      { at: 0.93, r: 110 },
-      { at: 1.0, r: 110 },
+      { at: 0.0, r: 1700 * MAP_SCALE },
+      { at: 0.2, r: 1700 * MAP_SCALE },
+      { at: 0.4, r: 900 * MAP_SCALE },
+      { at: 0.5, r: 900 * MAP_SCALE },
+      { at: 0.7, r: 420 * MAP_SCALE },
+      { at: 0.78, r: 420 * MAP_SCALE },
+      { at: 0.93, r: 110 * MAP_SCALE },
+      { at: 1.0, r: 110 * MAP_SCALE },
     ],
   },
 };

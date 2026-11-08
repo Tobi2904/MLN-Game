@@ -637,7 +637,9 @@
     }
     const t = G.qToken;
     setTimeout(() => {
-      if (G.qToken === t) closeQuestion(false);
+      if (G.qToken !== t) return;
+      closeQuestion(false);
+      if (r.shield >= 1 && G.alive) toast(`Được bảo vệ ${Math.round(r.shield)} giây, tấn công sẽ mất khiên`);
     }, Math.max(600, r.hold * 1000 - 120));
   });
 

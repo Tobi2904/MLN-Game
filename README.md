@@ -16,11 +16,11 @@ Chạm bong bóng vàng **?** để trả lời câu hỏi triết học. Trả 
 |---|---|
 | Di chuyển | Đặt ngón tay ở bất kỳ đâu trên màn hình rồi kéo (máy tính: WASD / phím mũi tên) |
 | Chém | Nút đỏ góc phải (máy tính: Space). Hồi chiêu 0,7 giây |
-| Câu hỏi | Chạm bong bóng vàng → 12 giây trả lời. Lúc đang trả lời **được khiên bảo vệ** nhưng đứng yên |
+| Câu hỏi | Chạm bong bóng vàng → 12 giây trả lời. Lúc đang trả lời **được khiên bảo vệ** nhưng đứng yên; đóng câu hỏi xong còn **bất tử thêm 3 giây** để chạy (chém người khác thì mất khiên) |
 | Đúng | +40 XP, đúng liên tiếp thưởng thêm (tối đa +30). Lên cấp → kiếm dài hơn, người to hơn |
 | Sai | Không mất gì, nhưng 3 giây không nhặt được câu hỏi + hiện đáp án đúng & giải thích |
-| Hạ gục | Hút 40% XP của đối thủ (tối thiểu 40) |
-| Hồi sinh | Chỉ trong **20% đầu trận** (3 phút đầu của trận 15 phút), giữ lại 50% XP |
+| Hạ gục | Chém trúng là hạ gục ngay. Hút 40% XP của đối thủ (tối thiểu 20, bằng nửa một câu đúng) |
+| Hồi sinh | Chỉ trong **20% đầu trận** (3 phút đầu của trận 15 phút): chờ 3 giây, giữ lại 50% XP, xuất hiện chỗ xa người khác nhất và bất tử 3 giây. Sau mốc đó chết là bị loại, chuyển sang xem trận |
 | Vòng bo | Đứng yên 3 phút → thu nhỏ 3 đợt. Ở ngoài bo bị mất máu, càng về cuối mất càng nhanh |
 | Kết thúc | Còn 1 người, hết giờ, hoặc quản trò bấm **Kết thúc trận** → 6 giây ăn mừng người thắng → bục vinh quang. Bấm **Kết thúc trận** lần nữa trong lúc ăn mừng để bỏ qua |
 
@@ -132,7 +132,23 @@ Script in ra số snapshot mỗi giây mỗi bot (mục tiêu ~20) và thời gi
 
 ## 6. Tinh chỉnh
 
-Mọi con số cân bằng game nằm trong `server/config.js` (có chú thích): tốc độ, độ dài kiếm theo cấp, XP mỗi câu, thời gian trả lời, lịch thu bo, sát thương bo, thời gian được hồi sinh… Thời gian màn ăn mừng đặt bằng `FINALE_SEC` trong `.env` (mặc định 6 giây, đặt 0 để bỏ). Sửa xong chạy `pm2 restart philo-arena`.
+Các thông số hay chỉnh đặt thẳng trong `.env` trên VPS (`nano ~/philo-arena/.env` rồi `pm2 restart philo-arena`), không cần sửa code. Bỏ trống thì dùng mặc định:
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `MAP_SIZE` | 2400 | Cạnh bản đồ (1200–4000). Vòng bo tự co giãn theo. Lớp ít người thì giảm xuống 1800–2000 cho đông vui |
+| `ORB_DENSITY` | 1 | Mật độ bong bóng câu hỏi (0.3–3). 1.5 = nhiều hơn 50% |
+| `SWORD_BASE` | 28 | Độ dài kiếm lúc cấp 1 (10–80; bản cũ là 42) |
+| `SWORD_PER_LEVEL` | 13 | Mỗi lần lên cấp kiếm dài thêm (0–30). Càng lớn thì trả lời câu hỏi càng lợi |
+| `ANSWER_SHIELD` | 3 | Giây bất tử sau khi trả lời xong (0–10; bản cũ là 0.8) |
+| `SPAWN_SHIELD` | 3 | Giây bất tử lúc mới vào / hồi sinh |
+| `KILL_MIN_XP` | 20 | XP tối thiểu khi hạ gục (câu đúng được 40; bản cũ là 40) |
+| `RESPAWN_WINDOW` | 0.2 | Phần đầu trận được hồi sinh (0.2 = 20%; 0 = không hồi sinh) |
+| `RESPAWN_DELAY` | 3 | Giây chờ hồi sinh |
+| `RESPAWN_KEEP_XP` | 0.5 | Tỉ lệ XP giữ lại khi hồi sinh |
+| `FINALE_SEC` | 6 | Giây ăn mừng người thắng (0 = bỏ qua) |
+
+Các con số khác (tốc độ, XP mỗi câu, thời gian trả lời, lịch thu bo, sát thương bo…) nằm trong `server/config.js`, có chú thích.
 
 Giao diện: màu và kiểu chữ nằm ở đầu `public/css/style.css` (biến `--blue`, `--sun`, `--coral`…); muốn thêm linh vật thì thêm một mục vào `SKINS` trong `public/js/sprites.js` và tăng `SKIN_COUNT` trong `server/game.js`.
 
