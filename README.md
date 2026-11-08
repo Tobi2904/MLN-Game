@@ -68,7 +68,7 @@ tar -xzf philo-arena.tgz && cd philo-arena
 bash deploy/setup.sh
 ```
 
-Script sẽ tự cài Node.js 20 + PM2, tạo file `.env` (mã host ngẫu nhiên, link QR theo IP của VPS), mở cổng trên `ufw`, chạy server nền và tự bật lại khi VPS khởi động lại. Cuối cùng nó in ra link người chơi & link máy chiếu.
+Script sẽ tự cài Node.js 24 + PM2, tạo file `.env` (mã host ngẫu nhiên, link QR theo IP của VPS), mở cổng trên `ufw`, chạy server nền và tự bật lại khi VPS khởi động lại. Cuối cùng nó in ra link người chơi & link máy chiếu.
 
 **Bước 3 — Mở cổng 3000** trong trang quản lý VPS (Firewall / Security Group) nếu nhà cung cấp có tường lửa riêng.
 
@@ -84,6 +84,26 @@ game.tenmien.com {
 }
 ```
 Sau đó đặt `PUBLIC_URL=https://game.tenmien.com` trong `.env` và `pm2 restart philo-arena`. HTTPS giúp điện thoại giữ màn hình sáng khi chơi.
+
+## 3b. CI/CD tự động (GitHub Actions)
+
+Mỗi lần `git push` lên nhánh `main`, workflow `.github/workflows/ci-cd.yml` sẽ:
+
+1. **Kiểm tra** (`npm test`): file câu hỏi hợp lệ, JS không lỗi cú pháp, server khởi động, 20 người chơi giả vào trận → nhặt & trả lời câu hỏi → kết thúc có bảng xếp hạng. Lỗi ở đâu là **dừng, không deploy**.
+2. **Deploy**: rsync code lên `~/philo-arena` trên VPS qua SSH (giữ nguyên `.env` và `node_modules`) → chạy `deploy/remote-deploy.sh`: chỉ `npm ci` khi thư viện đổi, `pm2 restart`, kiểm tra `/health`. Lần deploy đầu tiên tự chạy `setup.sh` để cài Node, PM2.
+3. **An toàn khi đang thuyết trình**: nếu server đang có trận, deploy **tự huỷ** để không cắt ngang. Muốn ép deploy: tab Actions → CI/CD → *Run workflow* → tích `force`.
+
+Secrets cần có (Settings → Secrets and variables → Actions):
+
+| Secret | Giá trị |
+|---|---|
+| `VPS_HOST` | IP public của VPS |
+| `VPS_USER` | `ubuntu` (Oracle Cloud) |
+| `VPS_SSH_KEY` | Nội dung file private key dành riêng cho deploy (`~/.ssh/philo_arena_deploy`) |
+
+Public key tương ứng phải nằm trong `~/.ssh/authorized_keys` của user trên VPS. Kiểm tra phiên bản đang chạy: `http://IP_VPS:3000/health` → trường `version` là mã commit.
+
+**Sửa câu hỏi sau này:** sửa `data/questions.json` → commit → push → khoảng 1–2 phút sau VPS tự cập nhật (CI sẽ báo lỗi nếu file sai định dạng).
 
 ## 4. Test tải bằng bot (nên làm trước buổi thuyết trình)
 

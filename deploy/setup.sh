@@ -11,15 +11,15 @@ echo "==> Thư mục dự án: $APP_DIR"
 SUDO=""
 if [ "$(id -u)" -ne 0 ]; then SUDO="sudo"; fi
 
-# 1) Node.js 20 LTS
+# 1) Node.js 24 LTS (Node 20 đã hết hạn hỗ trợ)
 need_node=1
 if command -v node >/dev/null 2>&1; then
   major="$(node -p 'process.versions.node.split(".")[0]')"
-  if [ "$major" -ge 18 ]; then need_node=0; fi
+  if [ "$major" -ge 22 ]; then need_node=0; fi
 fi
 if [ "$need_node" = 1 ]; then
-  echo "==> Cài Node.js 20…"
-  curl -fsSL https://deb.nodesource.com/setup_20.x | $SUDO -E bash -
+  echo "==> Cài Node.js 24…"
+  curl -fsSL https://deb.nodesource.com/setup_24.x | $SUDO -E bash -
   $SUDO apt-get install -y nodejs
 fi
 echo "==> Node $(node -v)"
