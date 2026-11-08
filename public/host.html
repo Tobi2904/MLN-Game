@@ -3,43 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#3156f5">
   <title>Máy chiếu · Đấu Trường Triết Học</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+  <link rel="preload" href="/fonts/DelaGothicOne-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="host">
 
-  <!-- ===== Nhập mã host ===== -->
+  <!-- ===== Đăng nhập quản trò ===== -->
   <section id="hKey" class="screen hidden">
-    <div class="panel small">
-      <div class="logo small">🔐</div>
-      <h2>Đăng nhập quản trò</h2>
-      <form id="keyForm" autocomplete="off">
+    <div class="wrap narrow">
+      <form id="keyForm" class="card join-card" autocomplete="off">
+        <div class="key-ic"><svg class="ic"><use href="/img/icons.svg#lock"/></svg></div>
+        <h2>Đăng nhập quản trò</h2>
+        <label class="lbl" for="keyInput">Mật khẩu</label>
         <input id="keyInput" type="password" placeholder="Mật khẩu quản trò" required>
-        <button class="btn primary" type="submit">Đăng nhập</button>
+        <button class="btn primary block" type="submit">Đăng nhập</button>
+        <div class="err" id="keyErr" role="alert"></div>
       </form>
-      <a class="host-link" href="/">← Về trang người chơi</a>
-      <div class="err" id="keyErr"></div>
+      <a class="host-link" href="/"><svg class="ic"><use href="/img/icons.svg#back"/></svg>Về trang người chơi</a>
     </div>
   </section>
 
   <!-- ===== Phòng chờ ===== -->
   <section id="hLobby" class="hidden">
     <div class="hl-left">
-      <h1 class="title">Đấu Trường<br><span>Triết Học</span></h1>
-      <p class="sub">Quét mã QR bằng điện thoại để tham gia</p>
-      <div class="qr-wrap"><img class="qr" src="/qr.svg" alt="Mã QR tham gia"></div>
-      <div class="join-url" id="joinUrl"></div>
+      <div class="brand-row" id="hBrand"></div>
+      <h1 class="title"><span>Đấu Trường</span><span class="hl">Triết Học</span></h1>
+      <div class="qr-card">
+        <img class="qr" src="/qr.svg" alt="Mã QR tham gia">
+        <div class="qr-cap"><svg class="ic"><use href="/img/icons.svg#qr"/></svg>Quét mã bằng điện thoại để vào chơi</div>
+        <div class="join-url" id="joinUrl"></div>
+      </div>
     </div>
     <div class="hl-right">
-      <div class="h-count"><b id="hCount">0</b><span>người chơi</span></div>
-      <div class="chips" id="hChips"></div>
+      <div class="h-count"><b id="hCount">0</b><span>người chơi đã vào</span></div>
+      <div class="chips" id="hChips"><div class="chips-empty" id="hEmpty">Chưa có ai. Mời cả lớp quét mã QR bên trái!</div></div>
       <div class="controls card">
-        <label>Thời lượng
+        <label class="dur">Thời lượng
           <select id="durSel">
             <option value="3">3 phút (thử)</option>
             <option value="5">5 phút</option>
@@ -47,8 +50,12 @@
             <option value="15" selected>15 phút</option>
           </select>
         </label>
-        <button class="btn primary big" id="startBtn">▶ Bắt đầu</button>
-        <button class="btn ghost" id="reloadBtn">↻ Tải lại câu hỏi</button>
+        <button class="btn primary big" id="startBtn" type="button"><svg class="ic"><use href="/img/icons.svg#play"/></svg>Bắt đầu</button>
+        <button class="btn ghost" id="reloadBtn" type="button"><svg class="ic"><use href="/img/icons.svg#refresh"/></svg>Tải lại câu hỏi</button>
+        <div class="toggles">
+          <button class="icon-btn sound-toggle" type="button" aria-label="Bật hoặc tắt hiệu ứng âm thanh"><svg class="ic"><use href="/img/icons.svg#volume"/></svg></button>
+          <button class="icon-btn music-toggle" type="button" aria-label="Bật hoặc tắt nhạc nền"><svg class="ic"><use href="/img/icons.svg#music"/></svg></button>
+        </div>
         <div class="qstatus" id="qStatus"></div>
       </div>
     </div>
@@ -58,37 +65,59 @@
   <section id="hGame" class="hidden">
     <div class="h-canvas-wrap"><canvas id="hCanvas"></canvas></div>
     <aside class="sidebar">
-      <div class="h-timer" id="hTimer">0:00</div>
-      <div class="h-zone" id="hZone"></div>
-      <div class="h-phase" id="hPhase"></div>
-      <div class="h-alive">👤 <b id="hAlive">0</b> / <span id="hTotal">0</span> còn trụ lại</div>
+      <div class="side-top">
+        <div class="h-timer" id="hTimer">0:00</div>
+        <div class="toggles">
+          <button class="icon-btn sound-toggle" type="button" aria-label="Bật hoặc tắt hiệu ứng âm thanh"><svg class="ic"><use href="/img/icons.svg#volume"/></svg></button>
+          <button class="icon-btn music-toggle" type="button" aria-label="Bật hoặc tắt nhạc nền"><svg class="ic"><use href="/img/icons.svg#music"/></svg></button>
+        </div>
+      </div>
+      <div class="pill h-zone" id="hZone"></div>
+      <div class="pill h-phase" id="hPhase"></div>
+      <div class="h-alive"><svg class="ic"><use href="/img/icons.svg#users"/></svg><b id="hAlive">0</b><span>/ <span id="hTotal">0</span> còn trụ lại</span></div>
       <div class="late-qr" id="lateQr">
-        <img src="/qr.svg" alt="QR">
+        <img src="/qr.svg" alt="Mã QR tham gia">
         <div>Vào muộn vẫn kịp!<br>Còn <b id="lateLeft">0:00</b></div>
       </div>
-      <h3>🏆 Bảng xếp hạng</h3>
+      <h3><svg class="ic"><use href="/img/icons.svg#trophy"/></svg>Bảng xếp hạng</h3>
       <ol id="hLb" class="h-lb"></ol>
-      <h3>📣 Diễn biến</h3>
+      <h3><svg class="ic"><use href="/img/icons.svg#sword"/></svg>Diễn biến</h3>
       <div id="hFeed" class="h-feed"></div>
       <div class="host-actions">
-        <button id="endBtn" class="btn danger small">⏹ Kết thúc ngay</button>
+        <div class="h-stats" id="hStats"></div>
+        <button id="endBtn" class="btn danger small" type="button"><svg class="ic"><use href="/img/icons.svg#stop"/></svg>Kết thúc trận</button>
       </div>
-      <div class="h-stats" id="hStats"></div>
     </aside>
   </section>
 
+  <!-- ===== Màn chiến thắng ===== -->
+  <div id="victory" class="victory hidden" aria-live="polite">
+    <div class="v-rays"></div>
+    <div class="v-title" id="vTitle">Chiến thắng!</div>
+    <div class="v-card">
+      <img id="vMascot" class="v-mascot" alt="">
+      <div class="v-text">
+        <div class="v-name" id="vName"></div>
+        <div class="v-sub" id="vSub"></div>
+      </div>
+    </div>
+  </div>
+  <canvas id="confetti" class="hidden"></canvas>
+
   <!-- ===== Kết quả ===== -->
   <section id="hEnd" class="hidden">
-    <h1 class="title">🏆 <span>Kết quả trận đấu</span></h1>
+    <h1 class="end-title">Kết quả trận đấu</h1>
     <div class="podium big" id="hPodium"></div>
     <div class="awards big" id="hAwards"></div>
     <ol class="h-rest" id="hRest"></ol>
-    <button class="btn primary big" id="resetBtn">↺ Mở ván mới</button>
+    <button class="btn primary big" id="resetBtn" type="button"><svg class="ic"><use href="/img/icons.svg#refresh"/></svg>Mở ván mới</button>
   </section>
 
-  <div id="conn" class="hidden">📡 Mất kết nối máy chủ, đang thử lại…</div>
+  <div id="conn" class="hidden">Mất kết nối máy chủ, đang thử lại…</div>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/sprites.js"></script>
+  <script src="/js/sfx.js"></script>
   <script src="/js/shared.js"></script>
   <script src="/js/host.js"></script>
 </body>

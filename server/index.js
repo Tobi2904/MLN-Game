@@ -83,7 +83,7 @@ io.on('connection', (socket) => {
     socket.emit('questions', questionStatus);
     socket.on('host:start', (d, ack) => reply(ack, game.start(d && d.minutes)));
     socket.on('host:end', (d, ack) => {
-      game.endGame('host');
+      game.finish('host');
       reply(ack, { ok: true });
     });
     socket.on('host:reset', (d, ack) => {

@@ -1,24 +1,28 @@
-# ⚔️ Đấu Trường Triết Học
+# Đấu Trường Triết Học
 
-Game đấu trường realtime chơi bằng điện thoại: **quét QR → nhập tên → vào trận**.
-Chạm quả cầu **?** để trả lời câu hỏi triết học — đúng thì lên cấp, **kiếm dài ra** → chém đối thủ → sống sót trong **vòng bo** thu nhỏ dần. Người trụ lại cuối cùng (hoặc nhiều XP nhất khi hết giờ) là nhà vô địch.
+Game đấu trường realtime chơi bằng điện thoại: **quét QR → nhập tên, chọn linh vật → vào trận**.
+Chạm bong bóng vàng **?** để trả lời câu hỏi triết học. Trả lời đúng thì lên cấp, **kiếm dài ra**, rồi chém đối thủ và sống sót trong **vòng bo** thu nhỏ dần. Người trụ lại cuối cùng (hoặc nhiều XP nhất khi hết giờ) là nhà vô địch, được ăn mừng bằng màn chiến thắng (pháo giấy, nhạc kèn) trước khi hiện bục vinh quang.
 
 - Server: Node.js + Socket.IO (server quyết định mọi thứ, chống gian lận)
 - Client: HTML5 Canvas, không cần cài app
+- 8 linh vật vẽ bằng SVG (`public/js/sprites.js`): Cú Minerva, Mèo Biện Chứng, Gà Duy Vật, Heo Thực Tiễn, Trâu Lao Động, Hổ Mâu Thuẫn, Thỏ Nhận Thức, Ếch Đáy Giếng. Khăn quàng mang màu riêng của từng người
+- Âm thanh tổng hợp bằng Web Audio (`public/js/sfx.js`), không cần file mp3: hiệu ứng trên điện thoại, nhạc nền + kèn chiến thắng trên máy chiếu. Có nút tắt/bật âm thanh và nhạc
+- Font Dela Gothic One + Be Vietnam Pro tự lưu trong `public/fonts` (không phụ thuộc Google Fonts)
 - Đã test tải: 45 người chơi giả lập → mỗi tick server ~1,4ms / 50ms, RAM ~56MB
 
 ## Luật chơi
 
 | | |
 |---|---|
-| 🕹️ Di chuyển | Đặt ngón tay ở bất kỳ đâu trên màn hình rồi kéo (máy tính: WASD / phím mũi tên) |
-| ⚔️ Chém | Nút đỏ góc phải (máy tính: Space). Hồi chiêu 0,7 giây |
-| ❓ Câu hỏi | Chạm quả cầu vàng → 12 giây trả lời. Lúc đang trả lời **được khiên bảo vệ** nhưng đứng yên |
-| ✅ Đúng | +40 XP, đúng liên tiếp thưởng thêm (tối đa +30). Lên cấp → kiếm dài hơn, người to hơn |
-| ❌ Sai | Không mất gì, nhưng 3 giây không nhặt được câu hỏi + hiện đáp án đúng & giải thích |
-| 🗡️ Hạ gục | Hút 40% XP của đối thủ (tối thiểu 40) |
-| 💫 Hồi sinh | Chỉ trong **20% đầu trận** (3 phút đầu của trận 15 phút), giữ lại 50% XP |
-| ⭕ Vòng bo | Đứng yên 3 phút → thu nhỏ 3 đợt. Ở ngoài bo bị mất máu, càng về cuối mất càng nhanh |
+| Di chuyển | Đặt ngón tay ở bất kỳ đâu trên màn hình rồi kéo (máy tính: WASD / phím mũi tên) |
+| Chém | Nút đỏ góc phải (máy tính: Space). Hồi chiêu 0,7 giây |
+| Câu hỏi | Chạm bong bóng vàng → 12 giây trả lời. Lúc đang trả lời **được khiên bảo vệ** nhưng đứng yên |
+| Đúng | +40 XP, đúng liên tiếp thưởng thêm (tối đa +30). Lên cấp → kiếm dài hơn, người to hơn |
+| Sai | Không mất gì, nhưng 3 giây không nhặt được câu hỏi + hiện đáp án đúng & giải thích |
+| Hạ gục | Hút 40% XP của đối thủ (tối thiểu 40) |
+| Hồi sinh | Chỉ trong **20% đầu trận** (3 phút đầu của trận 15 phút), giữ lại 50% XP |
+| Vòng bo | Đứng yên 3 phút → thu nhỏ 3 đợt. Ở ngoài bo bị mất máu, càng về cuối mất càng nhanh |
+| Kết thúc | Còn 1 người, hết giờ, hoặc quản trò bấm **Kết thúc trận** → 6 giây ăn mừng người thắng → bục vinh quang. Bấm **Kết thúc trận** lần nữa trong lúc ăn mừng để bỏ qua |
 
 ## 1. Chạy thử trên máy tính
 
@@ -120,14 +124,17 @@ Script in ra số snapshot mỗi giây mỗi bot (mục tiêu ~20) và thời gi
 
 - [ ] Trước 1 ngày: tổng duyệt với 5–10 điện thoại thật, chơi trọn 1 trận ngắn (3 phút).
 - [ ] Trước 15 phút: mở `…/host?key=…` trên laptop nối máy chiếu, bấm **F** để toàn màn hình.
-- [ ] Kiểm tra dòng "📚 Đã nạp N câu hỏi" ở màn hình host.
+- [ ] Kiểm tra dòng "Đã nạp N câu hỏi" ở màn hình host.
+- [ ] Bật loa laptop/máy chiếu: nhạc nền và kèn chiến thắng phát ở máy chiếu (nút loa và nốt nhạc trong màn hình host để tắt/bật). Trình duyệt chỉ cho phát tiếng sau khi bạn đã bấm vào trang ít nhất một lần.
 - [ ] Nếu Wi-Fi trường yếu, nhắc mọi người **dùng 4G**.
 - [ ] Đợi số người chơi đủ rồi chọn **15 phút** → **Bắt đầu**. Người vào muộn vẫn kịp trong 3 phút đầu (QR nhỏ vẫn hiện ở góc).
 - [ ] Hết trận: màn hình hiện bục vinh danh + 3 danh hiệu (Chiến binh, Nhà hiền triết, Chính xác nhất). Bấm **Mở ván mới** nếu muốn chơi lại.
 
 ## 6. Tinh chỉnh
 
-Mọi con số cân bằng game nằm trong `server/config.js` (có chú thích): tốc độ, độ dài kiếm theo cấp, XP mỗi câu, thời gian trả lời, lịch thu bo, sát thương bo, thời gian được hồi sinh… Sửa xong chạy `pm2 restart philo-arena`.
+Mọi con số cân bằng game nằm trong `server/config.js` (có chú thích): tốc độ, độ dài kiếm theo cấp, XP mỗi câu, thời gian trả lời, lịch thu bo, sát thương bo, thời gian được hồi sinh… Thời gian màn ăn mừng đặt bằng `FINALE_SEC` trong `.env` (mặc định 6 giây, đặt 0 để bỏ). Sửa xong chạy `pm2 restart philo-arena`.
+
+Giao diện: màu và kiểu chữ nằm ở đầu `public/css/style.css` (biến `--blue`, `--sun`, `--coral`…); muốn thêm linh vật thì thêm một mục vào `SKINS` trong `public/js/sprites.js` và tăng `SKIN_COUNT` trong `server/game.js`.
 
 ## Xử lý sự cố
 
@@ -136,4 +143,5 @@ Mọi con số cân bằng game nằm trong `server/config.js` (có chú thích)
 | Điện thoại quét QR không vào được | Kiểm tra cổng 3000 đã mở ở Firewall của VPS; thử mở link trên 4G |
 | QR trỏ sai địa chỉ | Sửa `PUBLIC_URL` trong `.env` rồi `pm2 restart philo-arena` |
 | Ai đó bị văng ra | Mở lại trang là tự vào lại đúng nhân vật cũ (nhận diện theo trình duyệt) |
+| Điện thoại không có tiếng | iPhone gạt nút im lặng sẽ tắt tiếng web; kiểm tra nút loa ở góc trái màn hình chơi |
 | Quên mã host | Xem trong file `.env` trên VPS (`cat .env`) |

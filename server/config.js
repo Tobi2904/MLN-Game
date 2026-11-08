@@ -33,6 +33,7 @@ module.exports = {
   RESPAWN_DELAY: 3, // giây
   RESPAWN_KEEP_XP: 0.5, // hồi sinh giữ lại 50% XP
   SPAWN_SHIELD: 3, // giây bất tử khi vừa xuất hiện
+  FINALE_SEC: num(process.env.FINALE_SEC, 6), // màn ăn mừng người thắng trước khi hiện bảng xếp hạng
 
   PLAYER: {
     baseRadius: 22,

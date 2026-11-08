@@ -1,12 +1,14 @@
 (() => {
   'use strict';
   const S = window.Shared;
+  const SP = window.Sprites;
+  const Sfx = window.Sfx.init('pa_sound', 0.7);
   const $ = (id) => document.getElementById(id);
   const TAU = Math.PI * 2;
   const INTERP_DELAY = 110; // ms hiển thị trễ để nội suy mượt
   const JOY_R = 56;
   const DEAD_ZONE = 0.12;
-  const UNKNOWN = { name: '…', color: '#adb5bd' };
+  const UNKNOWN = { name: '…', color: '#9aa3c7', skin: 0 };
 
   const storage = (area) => ({
     get(k) {
@@ -27,6 +29,7 @@
 
   const socket = io({ autoConnect: false, reconnectionDelay: 400, reconnectionDelayMax: 2000 });
 
+  const savedSkin = parseInt(local.get('pa_skin'), 10);
   const G = {
     cfg: null,
     myId: null,
@@ -40,6 +43,7 @@
     orbs: new Map(),
     zone: null,
     interp: S.createInterp(),
+    fx: S.createFx(),
     me: null,
     alive: false,
     inGame: false,
@@ -57,9 +61,14 @@
     qAnswered: false,
     qToken: 0,
     name: local.get('pa_name') || '',
+    skin: savedSkin >= 0 && savedSkin < SP.count ? savedSkin : (Math.random() * SP.count) | 0,
     sentX: 0,
     sentY: 0,
     sentAt: 0,
+    victory: null,
+    shake: 0,
+    zoom: 1,
+    lastZoneShrink: 0,
   };
 
   const vibrate = (p) => {
@@ -72,31 +81,80 @@
       $(id).textContent = v;
     }
   };
+  const confetti = S.createConfetti($('confetti'));
+
+  // Âm thanh chỉ được bật sau lần chạm đầu tiên (chính sách của trình duyệt)
+  addEventListener('pointerdown', () => Sfx.unlock(), { capture: true, passive: true });
+  function renderSoundBtn() {
+    $('soundBtn').querySelector('use').setAttribute('href', '/img/icons.svg#' + (Sfx.muted ? 'mute' : 'volume'));
+    $('soundBtn').classList.toggle('off', Sfx.muted);
+  }
+  $('soundBtn').addEventListener('click', () => {
+    Sfx.toggle();
+    renderSoundBtn();
+  });
+  renderSoundBtn();
 
   // ================= Màn hình =================
   const SCREENS = ['screenJoin', 'screenLobby', 'screenEnd'];
   function showScreen(id) {
     for (const s of SCREENS) $(s).classList.toggle('hidden', s !== id);
     $('hud').classList.toggle('hidden', id !== null);
+    if (id) $(id).scrollTop = 0;
     if (id === null) resize();
   }
+
+  const inMatch = () => G.state === 'playing' || G.state === 'finale';
 
   function applyState() {
     if (!G.joined) return showScreen('screenJoin');
     if (G.state === 'lobby') {
       showScreen('screenLobby');
       hideDead();
+      hideVictory();
       updateLobby();
-    } else if (G.state === 'playing') {
+    } else if (inMatch()) {
       showScreen(null);
       updateSpecMsg();
     } else if (G.state === 'ended') {
       showScreen('screenEnd');
       hideDead();
+      hideVictory();
     }
   }
 
   // ================= Vào game =================
+  const brand = $('brandMascots');
+  [0, 5, 7, 1].forEach((i, k) => {
+    const im = SP.img(i, ['#ffc93c', '#2ed3a0', '#ff5a5f', '#f15bb5'][k], 'mascot');
+    im.style.setProperty('--i', k);
+    brand.appendChild(im);
+  });
+
+  const pick = $('skinPick');
+  SP.SKINS.forEach((s, i) => {
+    const b = S.el('button', 'skin');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', s.name);
+    b.append(SP.img(i, '#ff5a5f', 'mascot'));
+    b.addEventListener('click', () => {
+      selectSkin(i);
+      Sfx.unlock();
+      Sfx.play('tap');
+    });
+    pick.appendChild(b);
+  });
+  function selectSkin(i) {
+    G.skin = i;
+    [...pick.children].forEach((b, k) => {
+      b.classList.toggle('on', k === i);
+      b.setAttribute('aria-checked', k === i ? 'true' : 'false');
+    });
+    $('skinName').textContent = SP.SKINS[i].name;
+  }
+  selectSkin(G.skin);
+
   $('nameInput').value = G.name;
   $('joinForm').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -104,9 +162,11 @@
     if (!n) return;
     G.name = n;
     local.set('pa_name', n);
+    local.set('pa_skin', String(G.skin));
     G.wantJoin = true;
     sess.set('pa_active', '1');
     $('joinErr').textContent = '';
+    Sfx.unlock();
     tryFullscreen();
     requestWakeLock();
     if (socket.connected) doJoin();
@@ -120,7 +180,7 @@
   });
 
   function doJoin() {
-    socket.emit('join', { name: G.name, token }, (res) => {
+    socket.emit('join', { name: G.name, token, skin: G.skin }, (res) => {
       if (!res || !res.ok) {
         G.joined = false;
         showScreen('screenJoin');
@@ -128,6 +188,7 @@
         return;
       }
       G.myId = res.id;
+      Sfx.play('join');
     });
   }
 
@@ -151,6 +212,7 @@
 
   // ================= Dữ liệu từ server =================
   socket.on('init', (d) => {
+    const prev = G.state;
     G.cfg = d.cfg;
     S.setConfig(d.cfg);
     G.joined = true;
@@ -164,6 +226,7 @@
     for (const o of d.orbs) G.orbs.set(o[0], o);
     G.zone = d.zone;
     G.interp.clear();
+    G.fx.clear();
     G.disp = null;
     G.me = d.me;
     G.inGame = !!(d.me && d.me.inGame);
@@ -171,38 +234,60 @@
     G.localSwingAt = -1;
     G.joy = null;
     G.spectateId = null;
+    G.zoom = 1;
     closeQuestion(true);
     hideDead();
+    hideVictory();
     if (d.me && d.me.dead && d.state === 'playing') showDead(d.me.dead);
     updateMeHud();
-    if (d.state === 'ended' && d.results) renderEnd(d.results);
+    if (d.state === 'ended' && d.results) renderEnd(d.results, false);
+    if (d.state === 'finale' && d.victory) showVictory(d.victory, false);
+    if (prev === 'lobby' && d.state === 'playing') {
+      Sfx.play('start');
+      centerMsg('Bắt đầu!', 'Tìm bong bóng vàng để trả lời câu hỏi');
+    }
     applyState();
   });
 
   function setRoster(list) {
     G.roster.clear();
-    for (const r of list) G.roster.set(r[0], { name: r[1], color: r[2], on: r[3] });
+    for (const r of list) G.roster.set(r[0], { name: r[1], color: r[2], on: r[3], skin: r[4] || 0 });
     updateLobby();
   }
   socket.on('roster', setRoster);
 
+  let lobbyKey = '';
   function updateLobby() {
     if (G.state !== 'lobby') return;
     $('lobbyCount').textContent = G.roster.size;
     const me = G.roster.get(G.myId);
-    const chip = $('lobbyName');
-    chip.textContent = me ? me.name : G.name;
-    chip.style.setProperty('--c', me ? me.color : '#ffd43b');
+    const name = me ? me.name : G.name;
+    const skin = me ? me.skin : G.skin;
+    const color = me ? me.color : '#ff5a5f';
+    $('lobbyName').textContent = name;
+    $('lobbySkin').textContent = SP.SKINS[skin % SP.count].name;
+    const k = skin + color;
+    if (k !== lobbyKey) {
+      lobbyKey = k;
+      $('lobbyMascot').src = SP.uri(skin, color);
+      $('lobbyMascot').alt = SP.SKINS[skin % SP.count].name;
+    }
+    $('screenLobby').style.setProperty('--me', color);
   }
 
   socket.on('s', (m) => {
-    if (G.state !== 'playing') return;
+    if (!inMatch()) return;
     G.interp.push(m);
     G.zone = m.z;
     G.elapsed = m.e;
     G.elapsedAt = performance.now();
     if (m.oa) for (const o of m.oa) G.orbs.set(o[0], o);
     if (m.od) for (const id of m.od) G.orbs.delete(id);
+    if (m.z[6] && !G.lastZoneShrink && G.state === 'playing') {
+      Sfx.play('zone');
+      if (G.alive) toast('Vòng bo bắt đầu thu hẹp!');
+    }
+    G.lastZoneShrink = m.z[6];
   });
 
   socket.on('me', (m) => {
@@ -221,7 +306,7 @@
     $('hudXp').style.width = S.clamp(pct, 0, 100) + '%';
     $('hudKills').textContent = m.kills;
     $('hudCorrect').textContent = m.correct;
-    $('hudRank').textContent = m.rank || '–';
+    $('hudRank').textContent = m.rank ? '#' + m.rank : '–';
   }
 
   socket.on('lb', (d) => {
@@ -248,31 +333,50 @@
     if (G.me && G.me.rank > 3 && G.me.inGame) ol.appendChild(lbRow(G.me.rank, G.myId, G.me.xp, G.me.alive));
   }
 
+  function posOf(id) {
+    if (id === G.myId && G.disp) return G.disp;
+    const l = G.interp.latest();
+    const a = l && l.players.get(id);
+    return a ? { x: a[1], y: a[2] } : null;
+  }
+
   socket.on('kill', (k) => {
     const line = S.el('div', 'feed-line');
     const v = S.el('b', null, k.v);
-    v.style.color = k.vc;
+    v.style.setProperty('--c', k.vc);
     if (k.cause === 'zone') {
-      line.append(v, document.createTextNode(' bị vòng bo nuốt chửng 🌀'));
+      line.append(v, document.createTextNode(' bị vòng bo nuốt chửng'));
     } else {
       const a = S.el('b', null, k.k);
-      a.style.color = k.kc;
-      line.append(a, document.createTextNode(' ⚔️ '), v);
+      a.style.setProperty('--c', k.kc);
+      line.append(a, S.icon('sword'), v);
     }
     const feed = $('feed');
     feed.prepend(line);
     while (feed.children.length > 4) feed.lastChild.remove();
     setTimeout(() => line.classList.add('fade'), 3500);
     setTimeout(() => line.remove(), 4200);
+
+    const vp = posOf(k.vid);
+    if (vp) G.fx.burst(vp.x, vp.y, k.vc, k.kid === G.myId || k.vid === G.myId);
     if (k.kid === G.myId) {
-      toast(`🗡️ Bạn đã hạ gục ${k.v}! +${k.gain} XP`);
+      const mp = posOf(G.myId);
+      if (mp) G.fx.float(mp.x, mp.y - 60, `+${k.gain} XP`);
+      toast(`Bạn đã hạ gục ${k.v}! +${k.gain} XP`);
+      Sfx.play('kill');
       vibrate(60);
+      G.shake = Math.max(G.shake, 0.25);
+    } else if (k.vid !== G.myId && vp && G.disp && Math.hypot(vp.x - G.disp.x, vp.y - G.disp.y) < 700) {
+      Sfx.play('hit');
     }
   });
 
   socket.on('lv', (d) => {
-    centerMsg(`⬆️ LÊN CẤP ${d.level}!`, 'Kiếm của bạn dài hơn ⚔️');
+    centerMsg(`Lên cấp ${d.level}!`, 'Kiếm của bạn dài hơn');
+    Sfx.play('levelup');
     vibrate([30, 40, 30]);
+    const mp = posOf(G.myId);
+    if (mp) G.fx.float(mp.x, mp.y - 90, 'LEVEL UP', '#2ed3a0');
   });
 
   socket.on('dead', (d) => {
@@ -280,6 +384,8 @@
     G.joy = null;
     closeQuestion(true);
     showDead(d);
+    Sfx.play('die');
+    G.shake = 0.6;
     vibrate(250);
   });
 
@@ -287,16 +393,65 @@
     G.alive = true;
     G.disp = null;
     hideDead();
-    toast(`✨ Hồi sinh! Được bảo vệ ${d.shield} giây`);
+    Sfx.play('respawn');
+    toast(`Hồi sinh! Được bảo vệ ${d.shield} giây`);
+  });
+
+  socket.on('victory', (v) => {
+    G.state = 'finale';
+    G.joy = null;
+    closeQuestion(true);
+    hideDead();
+    applyState();
+    showVictory(v, true);
   });
 
   socket.on('ended', (res) => {
     G.state = 'ended';
     G.joy = null;
     closeQuestion(true);
-    renderEnd(res);
+    renderEnd(res, true);
     applyState();
   });
+
+  // ================= Màn chiến thắng =================
+  let victoryTimers = [];
+  function showVictory(v, fresh) {
+    G.victory = v;
+    G.spectateId = v.id;
+    const mine = v.id === G.myId;
+    $('vTitle').textContent = mine ? 'Bạn thắng!' : 'Chiến thắng!';
+    $('vMascot').src = SP.uri(v.skin || 0, v.color);
+    $('vName').textContent = v.name;
+    $('vSub').textContent = v.reason === 'last' ? 'Người trụ lại cuối cùng' : `Dẫn đầu khi kết thúc · ${v.xp} XP`;
+    document.body.classList.add('finale');
+    const el = $('victory');
+    el.classList.toggle('mine', mine);
+    el.classList.remove('hidden', 'go');
+    void el.offsetWidth;
+    el.classList.add('go');
+    victoryTimers.forEach(clearTimeout);
+    victoryTimers = [];
+    if (fresh) {
+      Sfx.play('victory');
+      // Tiêu đề đập xuống đúng lúc tiếng chũm choẹ vang (sau hồi trống)
+      victoryTimers.push(setTimeout(() => {
+        confetti.start(v.ms ? v.ms - 900 : 4500);
+        G.shake = Math.max(G.shake, 0.35);
+        vibrate(mine ? [80, 60, 80, 60, 200] : 40);
+      }, 900));
+    } else {
+      confetti.start(2500);
+    }
+  }
+  function hideVictory() {
+    victoryTimers.forEach(clearTimeout);
+    victoryTimers = [];
+    $('victory').classList.add('hidden');
+    $('victory').classList.remove('go');
+    document.body.classList.remove('finale');
+    G.victory = null;
+  }
 
   // ================= Bị hạ gục / xem trận =================
   let deadTimer = null;
@@ -308,13 +463,13 @@
       const until = performance.now() + d.respawnIn * 1000;
       const tick = () => {
         const s = Math.max(0, Math.ceil((until - performance.now()) / 1000));
-        $('deadSub').textContent = `Hồi sinh sau ${s} giây… (giữ lại 50% XP)`;
+        $('deadSub').textContent = `Hồi sinh sau ${s} giây, giữ lại 50% XP`;
       };
       tick();
       deadTimer = setInterval(tick, 250);
       $('spectateBtn').classList.add('hidden');
     } else {
-      $('deadSub').textContent = `Bạn đã bị loại · Hạng #${d.place}. Cùng xem ai là người trụ lại cuối cùng!`;
+      $('deadSub').textContent = `Bạn đã bị loại ở hạng #${d.place}. Cùng xem ai là người trụ lại cuối cùng!`;
       $('spectateBtn').classList.remove('hidden');
     }
     $('deadOverlay').classList.remove('hidden');
@@ -334,8 +489,8 @@
   function updateSpecMsg() {
     let msg = '';
     if (G.state === 'playing') {
-      if (!G.inGame) msg = '👀 Trận đang diễn ra — bạn đang xem. Chờ ván sau nhé! (chạm để đổi người)';
-      else if (G.me && G.me.dead && G.me.dead.place) msg = '👀 Đang xem trận · chạm màn hình để đổi người';
+      if (!G.inGame) msg = 'Trận đang diễn ra, bạn đang xem. Chạm màn hình để đổi người';
+      else if (G.me && G.me.dead && G.me.dead.place) msg = 'Đang xem trận · chạm màn hình để đổi người';
     }
     setText('specMsg', msg);
     $('specMsg').classList.toggle('hidden', !msg);
@@ -347,12 +502,13 @@
     if (!p) {
       const leader = G.lb && G.lb.top.find((r) => r[4]);
       p = (leader && players.find((x) => x.id === leader[0])) || players[0];
-      G.spectateId = p.id;
+      if (!G.victory) G.spectateId = p.id;
     }
     return p;
   }
 
   function cycleSpectate() {
+    if (G.state !== 'playing') return;
     const latest = G.interp.latest();
     if (!latest) return;
     const ids = [...latest.players.keys()];
@@ -360,25 +516,28 @@
     const i = ids.indexOf(G.spectateId);
     G.spectateId = ids[(i + 1) % ids.length];
     const info = G.roster.get(G.spectateId);
-    if (info) toast('👀 Đang xem: ' + info.name);
+    if (info) toast('Đang xem: ' + info.name);
   }
 
   // ================= Kết thúc =================
-  function renderEnd(res) {
+  function renderEnd(res, animate) {
     const mine = res.ranking.find((r) => r.id === G.myId);
     const place = $('endPlace');
     const stats = $('endStats');
     place.textContent = '';
     stats.textContent = '';
+    place.classList.toggle('champ', !!(mine && mine.place === 1));
     if (mine) {
-      place.append(
-        S.el('div', 'lbl', mine.place === 1 ? '🏆 VÔ ĐỊCH!' : 'Hạng của bạn'),
+      const txt = S.el('div', 'mp-text');
+      txt.append(
+        S.el('div', 'lbl', mine.place === 1 ? 'Vô địch!' : 'Hạng của bạn'),
         S.el('div', 'num', `#${mine.place}`),
         S.el('div', 'of', `trên ${res.ranking.length} người chơi`)
       );
-      for (const [ic, v, l] of [['⭐', mine.xp, 'XP'], ['⚔️', mine.kills, 'hạ gục'], ['✅', mine.correct, 'câu đúng'], ['❌', mine.wrong, 'câu sai']]) {
+      place.append(SP.img(mine.skin || 0, mine.color, 'mascot'), txt);
+      for (const [ic, v, l] of [['star', mine.xp, 'XP'], ['sword', mine.kills, 'hạ gục'], ['check', mine.correct, 'câu đúng'], ['cross', mine.wrong, 'câu sai']]) {
         const d = S.el('div', 'st');
-        d.append(S.el('b', null, `${ic} ${v}`), S.el('span', null, l));
+        d.append(S.icon(ic), S.el('b', null, String(v)), S.el('span', null, l));
         stats.appendChild(d);
       }
     } else {
@@ -386,9 +545,12 @@
     }
     S.renderPodium($('endPodium'), res.ranking);
     S.renderAwards($('endAwards'), res.awards);
+    if (animate) S.revealPodium($('endPodium'), Sfx);
+    else $('endPodium').classList.add('reveal', 'instant');
   }
 
   // ================= Câu hỏi =================
+  let qTick = null;
   socket.on('q', (q) => {
     G.q = q;
     G.qAnswered = false;
@@ -396,6 +558,7 @@
     G.joy = null;
     G.input.x = 0;
     G.input.y = 0;
+    Sfx.play('pickup');
     $('qText').textContent = q.text;
     const box = $('qOpts');
     box.textContent = '';
@@ -406,7 +569,9 @@
       b.addEventListener('click', () => chooseAnswer(i, b));
       box.appendChild(b);
     });
-    $('qStreak').textContent = q.streak >= 1 ? `🔥 Chuỗi đúng ${q.streak}` : '';
+    const st = $('qStreak');
+    st.textContent = '';
+    if (q.streak >= 1) st.append(S.icon('flame'), document.createTextNode(`Chuỗi ${q.streak}`));
     $('qFeedback').textContent = '';
     $('qFeedback').className = 'qfeedback';
     $('qExplain').classList.add('hidden');
@@ -417,6 +582,20 @@
     void bar.offsetWidth;
     bar.style.transition = `width ${q.time}s linear`;
     bar.style.width = '0%';
+    const until = performance.now() + q.time * 1000;
+    let lastS = -1;
+    clearInterval(qTick);
+    const tick = () => {
+      const s = Math.max(0, Math.ceil((until - performance.now()) / 1000));
+      if (s !== lastS) {
+        lastS = s;
+        $('qSec').textContent = s + 's';
+        $('qSec').classList.toggle('hurry', s <= 3);
+        if (s <= 3 && s > 0 && !G.qAnswered) Sfx.play('tick');
+      }
+    };
+    tick();
+    qTick = setInterval(tick, 100);
   });
 
   function chooseAnswer(i, btn) {
@@ -428,6 +607,7 @@
   }
 
   socket.on('qr', (r) => {
+    clearInterval(qTick);
     const btns = [...$('qOpts').children];
     btns.forEach((b) => (b.disabled = true));
     if (btns[r.ci]) btns[r.ci].classList.add('correct');
@@ -437,16 +617,19 @@
     bar.style.transition = 'none';
     bar.style.width = w;
     const fb = $('qFeedback');
+    fb.textContent = '';
     if (r.correct) {
-      fb.textContent = `✅ Chính xác! +${r.gain} XP`;
+      fb.append(S.icon('check'), document.createTextNode(`Chính xác! +${r.gain} XP`));
       fb.className = 'qfeedback ok';
+      Sfx.play('correct');
       vibrate(30);
     } else {
-      fb.textContent = r.timeout ? '⏰ Hết giờ!' : '❌ Chưa đúng rồi!';
+      fb.append(S.icon(r.timeout ? 'clock' : 'cross'), document.createTextNode(r.timeout ? 'Hết giờ!' : 'Chưa đúng rồi!'));
       fb.className = 'qfeedback bad';
+      Sfx.play('wrong');
     }
     if (r.explain) {
-      $('qExplain').textContent = '💡 ' + r.explain;
+      $('qExplain').textContent = r.explain;
       $('qExplain').classList.remove('hidden');
     }
     const t = G.qToken;
@@ -458,6 +641,7 @@
   function closeQuestion(force) {
     G.q = null;
     G.qAnswered = false;
+    clearInterval(qTick);
     if (force) G.qToken++;
     $('qModal').classList.add('hidden');
   }
@@ -491,7 +675,7 @@
   const atk = $('attackBtn');
 
   canvas.addEventListener('pointerdown', (e) => {
-    if (G.state !== 'playing') return;
+    if (!inMatch()) return;
     e.preventDefault();
     if (!G.alive) return cycleSpectate();
     if (G.joy) return;
@@ -535,7 +719,7 @@
 
   // Chặn cuộn/zoom của trình duyệt khi đang chơi
   document.addEventListener('touchmove', (e) => {
-    if (G.state === 'playing' && !G.q && (e.target === canvas || e.target.closest('#attackBtn'))) e.preventDefault();
+    if (inMatch() && !G.q && (e.target === canvas || e.target.closest('#attackBtn'))) e.preventDefault();
   }, { passive: false });
   document.addEventListener('gesturestart', (e) => e.preventDefault());
   document.addEventListener('dblclick', (e) => e.preventDefault());
@@ -551,6 +735,7 @@
     G.keys[e.code] = true;
     if (e.code === 'Space' || e.code === 'KeyJ') {
       e.preventDefault();
+      Sfx.unlock();
       doAttack();
     }
   });
@@ -568,6 +753,7 @@
     if (now - G.lastAttackAt < G.cfg.swing.cooldown * 1000) return;
     G.lastAttackAt = now;
     G.localSwingAt = now;
+    Sfx.play('swing');
     socket.emit('a');
   }
 
@@ -608,7 +794,7 @@
   }
 
   setInterval(() => {
-    if (!socket.connected || G.state !== 'playing' || !G.inGame) return;
+    if (!socket.connected || !inMatch() || !G.inGame) return;
     readInput();
     const x = Math.round(G.input.x * 20) / 20;
     const y = Math.round(G.input.y * 20) / 20;
@@ -686,60 +872,62 @@
     const k = s / G.cfg.mapSize;
     mctx.setTransform(1, 0, 0, 1, 0, 0);
     mctx.clearRect(0, 0, s, s);
-    mctx.fillStyle = 'rgba(10,16,40,0.78)';
+    mctx.fillStyle = S.C.floor;
     mctx.fillRect(0, 0, s, s);
     const z = G.zone;
     if (z) {
       mctx.beginPath();
       mctx.rect(0, 0, s, s);
       mctx.arc(z[0] * k, z[1] * k, z[2] * k, 0, TAU);
-      mctx.fillStyle = 'rgba(255,45,85,0.35)';
+      mctx.fillStyle = 'rgba(255,90,95,0.35)';
       mctx.fill('evenodd');
       mctx.beginPath();
       mctx.arc(z[0] * k, z[1] * k, z[2] * k, 0, TAU);
-      mctx.strokeStyle = '#ff5a78';
-      mctx.lineWidth = 1.5 * DPR;
+      mctx.strokeStyle = S.C.coral;
+      mctx.lineWidth = 2 * DPR;
       mctx.stroke();
       if (z[5] < z[2] - 1) {
         mctx.setLineDash([3 * DPR, 3 * DPR]);
         mctx.beginPath();
         mctx.arc(z[3] * k, z[4] * k, z[5] * k, 0, TAU);
-        mctx.strokeStyle = '#fff';
+        mctx.strokeStyle = S.C.ink;
         mctx.lineWidth = DPR;
         mctx.stroke();
         mctx.setLineDash([]);
       }
     }
+    mctx.fillStyle = S.C.sun;
+    for (const o of G.orbs.values()) mctx.fillRect(o[1] * k - DPR, o[2] * k - DPR, 2 * DPR, 2 * DPR);
     if (focus) {
       mctx.beginPath();
-      mctx.arc(focus.x * k, focus.y * k, 3.4 * DPR, 0, TAU);
-      mctx.fillStyle = '#ffd43b';
+      mctx.arc(focus.x * k, focus.y * k, 4 * DPR, 0, TAU);
+      mctx.fillStyle = S.C.blue;
       mctx.fill();
-      mctx.lineWidth = DPR;
-      mctx.strokeStyle = '#000';
+      mctx.lineWidth = 1.5 * DPR;
+      mctx.strokeStyle = '#fff';
       mctx.stroke();
     }
-    mctx.strokeStyle = 'rgba(255,255,255,0.25)';
-    mctx.lineWidth = DPR;
-    mctx.strokeRect(0.5, 0.5, s - 1, s - 1);
   }
 
   function drawJoystick() {
     const j = G.joy;
     ctx.beginPath();
     ctx.arc(j.ox, j.oy, JOY_R, 0, TAU);
-    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fillStyle = 'rgba(27,29,58,0.06)';
     ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(27,29,58,0.25)';
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(j.ox + j.dx * JOY_R, j.oy + j.dy * JOY_R, 24, 0, TAU);
-    ctx.fillStyle = 'rgba(255,255,255,0.38)';
+    ctx.fillStyle = 'rgba(49,86,245,0.55)';
     ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
   }
 
-  // Mũi tên chỉ tới quả cầu gần nhất khi không thấy quả nào trên màn hình
+  // Mũi tên chỉ tới bong bóng câu hỏi gần nhất khi không thấy quả nào trên màn hình
   function drawOrbPointer(me, vr) {
     let best = null;
     let bd = Infinity;
@@ -752,36 +940,44 @@
     }
     if (!best || S.inView(vr, best[1], best[2], -30)) return;
     const a = Math.atan2(best[2] - me.y, best[1] - me.x);
-    const x = W / 2 + Math.cos(a) * (W / 2 - 40);
-    const y = H / 2 + Math.sin(a) * (H / 2 - 40);
+    const x = W / 2 + Math.cos(a) * (W / 2 - 34);
+    const y = H / 2 + Math.sin(a) * (H / 2 - 34);
     ctx.save();
     ctx.translate(x, y);
+    ctx.beginPath();
+    ctx.arc(0, 0, 15, 0, TAU);
+    ctx.fillStyle = S.C.sun;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = S.C.ink;
+    ctx.stroke();
     ctx.rotate(a);
     ctx.beginPath();
-    ctx.moveTo(14, 0);
-    ctx.lineTo(-8, -10);
-    ctx.lineTo(-8, 10);
+    ctx.moveTo(25, 0);
+    ctx.lineTo(16, -7);
+    ctx.lineTo(16, 7);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(255,201,40,0.9)';
+    ctx.fillStyle = S.C.ink;
     ctx.fill();
     ctx.restore();
-    ctx.font = `800 14px ${S.FONT}`;
-    ctx.fillStyle = '#ffc928';
+    ctx.font = `15px ${S.DISPLAY}`;
+    ctx.fillStyle = S.C.ink;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('?', x - Math.cos(a) * 22, y - Math.sin(a) * 22);
+    ctx.fillText('?', x, y + 1);
   }
 
   function updateLiveHud(sm) {
     const el = G.elapsed + Math.min(1, (performance.now() - G.elapsedAt) / 1000);
-    setText('hudTime', '⏱ ' + S.fmtTime(G.duration - el));
+    setText('hudTime', S.fmtTime(G.duration - el));
     const z = G.zone;
     let zm = '';
-    if (z) {
-      if (z[6]) zm = '⚠️ Bo đang thu hẹp!';
-      else if (z[7] > 0) zm = '⭕ Bo thu hẹp sau ' + S.fmtTime(z[7]);
+    if (G.state === 'playing' && z) {
+      if (z[6]) zm = 'Bo đang thu hẹp!';
+      else if (z[7] > 0) zm = 'Bo thu hẹp sau ' + S.fmtTime(z[7]);
     }
     setText('zoneMsg', zm);
+    $('zoneMsg').classList.toggle('hidden', !zm);
     $('zoneMsg').classList.toggle('warn', !!(z && z[6]));
     const alive = !!(sm && G.alive);
     const hp = alive ? sm[7] : 100;
@@ -789,7 +985,7 @@
     $('hpCard').classList.toggle('hidden', hp >= 100 && !outside);
     $('hudHp').style.width = Math.max(0, hp) + '%';
     $('vignette').classList.toggle('hidden', !outside);
-    atk.classList.toggle('hidden', !alive);
+    atk.classList.toggle('hidden', !alive || G.state !== 'playing');
   }
 
   let lastT = performance.now();
@@ -802,11 +998,7 @@
     const dt = Math.min(0.1, (now - lastT) / 1000);
     lastT = now;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (G.state !== 'playing' || !G.cfg) {
-      ctx.fillStyle = '#0b1020';
-      ctx.fillRect(0, 0, W, H);
-      return;
-    }
+    if (!inMatch() || !G.cfg) return;
     readInput();
     const players = G.interp.sample(INTERP_DELAY);
     const latest = G.interp.latest();
@@ -834,34 +1026,48 @@
         if (p >= 1) G.localSwingAt = -1;
         else sw = Math.max(1, p * 100);
       }
-      meP = { id: G.myId, x: G.disp.x, y: G.disp.y, f: G.facing, lv, fl: sm[5], sw, hp: sm[7] };
+      const moving = Math.hypot(G.input.x, G.input.y) > 0.1 && !(sm[5] & 1);
+      meP = { id: G.myId, x: G.disp.x, y: G.disp.y, f: G.facing, lv, fl: sm[5], sw, hp: sm[7], mv: moving };
     } else {
       G.disp = null;
     }
 
-    const cam = meP || spectateTarget(players) || { x: G.cfg.mapSize / 2, y: G.cfg.mapSize / 2, lv: 1 };
-    const viewSize = 620 + S.swordOf(cam.lv || 1) * 2;
+    // Màn chiến thắng: camera bám theo người thắng và phóng to dần
+    const watchWinner = G.victory && G.victory.id !== G.myId;
+    const target = watchWinner ? players.find((p) => p.id === G.victory.id) : null;
+    const cam = target || meP || spectateTarget(players) || { x: G.cfg.mapSize / 2, y: G.cfg.mapSize / 2, lv: 1 };
+    G.zoom += ((G.victory ? 1.45 : 1) - G.zoom) * (1 - Math.exp(-dt * 2.5));
+    const viewSize = (480 + S.swordOf(cam.lv || 1) * 2) / G.zoom;
     const scale = Math.min(W, H) / viewSize;
     const view = { cx: cam.x, cy: cam.y, scale, w: W, h: H };
     const t = now / 1000;
 
-    ctx.fillStyle = '#070a18';
+    G.shake = Math.max(0, G.shake - dt);
+    const sh = G.shake > 0 ? G.shake * 16 : 0;
+    const ox = sh ? (Math.random() - 0.5) * sh : 0;
+    const oy = sh ? (Math.random() - 0.5) * sh : 0;
+
+    ctx.fillStyle = S.C.blue;
     ctx.fillRect(0, 0, W, H);
-    ctx.setTransform(scale * DPR, 0, 0, scale * DPR, (W / 2 - cam.x * scale) * DPR, (H / 2 - cam.y * scale) * DPR);
+    ctx.setTransform(scale * DPR, 0, 0, scale * DPR, (W / 2 - cam.x * scale + ox) * DPR, (H / 2 - cam.y * scale + oy) * DPR);
     S.drawMap(ctx, view);
     S.drawZone(ctx, view, G.zone);
     const vr = S.viewRect(view);
     for (const o of G.orbs.values()) if (S.inView(vr, o[1], o[2], 40)) S.drawOrb(ctx, o, t);
+    const list = [];
     for (const p of players) {
       if (meP && p.id === G.myId) continue;
       const reach = S.radiusOf(p.lv) + S.swordOf(p.lv);
-      if (!S.inView(vr, p.x, p.y, reach + 40)) continue;
-      S.drawPlayer(ctx, p, G.roster.get(p.id) || UNKNOWN, { scale, t, me: false });
+      if (S.inView(vr, p.x, p.y, reach + 40)) list.push(p);
     }
-    if (meP) S.drawPlayer(ctx, meP, G.roster.get(G.myId) || UNKNOWN, { scale, t, me: true });
+    if (meP) list.push(meP);
+    list.sort((a, b) => a.y - b.y); // ai ở dưới thì vẽ đè lên trên
+    for (const p of list) S.drawPlayer(ctx, p, G.roster.get(p.id) || UNKNOWN, { scale, t, me: p === meP });
+    G.fx.update(dt);
+    G.fx.draw(ctx, scale);
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (meP) drawOrbPointer(meP, vr);
+    if (meP && G.state === 'playing') drawOrbPointer(meP, vr);
     if (G.joy) drawJoystick();
 
     const cd = S.clamp(1 - (now - G.lastAttackAt) / (G.cfg.swing.cooldown * 1000), 0, 1);

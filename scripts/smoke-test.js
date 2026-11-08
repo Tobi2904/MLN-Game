@@ -5,7 +5,7 @@
  *  2. JS phía trình duyệt không lỗi cú pháp
  *  3. Server khởi động, các trang trả về 200
  *  4. Host sai mã bị từ chối
- *  5. 20 người chơi giả vào phòng → host bắt đầu → nhặt & trả lời câu hỏi → kết thúc → có bảng xếp hạng
+ *  5. 20 người chơi giả vào phòng → host bắt đầu → nhặt & trả lời câu hỏi → màn ăn mừng → kết thúc → có bảng xếp hạng
  */
 'use strict';
 const path = require('path');
@@ -81,7 +81,7 @@ async function main() {
   // 3. Khởi động server
   server = spawn(process.execPath, ['server/index.js'], {
     cwd: ROOT,
-    env: { ...process.env, PORT: String(PORT), HOST_KEY: KEY, PUBLIC_URL: '' },
+    env: { ...process.env, PORT: String(PORT), HOST_KEY: KEY, PUBLIC_URL: '', FINALE_SEC: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   server.stdout.on('data', (d) => serverLog.push(d.toString()));
@@ -98,7 +98,7 @@ async function main() {
   if (!up) fail('Server không khởi động được');
   ok('Server khởi động');
 
-  for (const p of ['/', '/host', '/qr.svg', '/info', '/socket.io/socket.io.js', '/js/player.js', '/js/host.js', '/css/style.css']) {
+  for (const p of ['/', '/host', '/qr.svg', '/info', '/socket.io/socket.io.js', '/js/player.js', '/js/host.js', '/js/shared.js', '/js/sprites.js', '/js/sfx.js', '/css/style.css', '/img/icons.svg', '/fonts/fonts.css']) {
     const r = await fetch(BASE + p);
     if (r.status !== 200) fail(`GET ${p} trả về ${r.status}`);
   }
@@ -113,7 +113,7 @@ async function main() {
   ok('Host sai mã bị từ chối');
 
   // 5. Người chơi
-  const st = { snaps: 0, questions: 0, answers: 0, ended: 0, ranking: 0 };
+  const st = { snaps: 0, questions: 0, answers: 0, victory: 0, ended: 0, ranking: 0 };
   const clients = [];
   for (let i = 0; i < N; i++) {
     const s = connect();
@@ -133,11 +133,14 @@ async function main() {
       setTimeout(() => s.emit('ans', 0), 150);
     });
     s.on('qr', () => st.answers++);
+    s.on('victory', (v) => {
+      if (v && v.name) st.victory++;
+    });
     s.on('ended', (r) => {
       st.ended++;
       st.ranking = r.ranking.length;
     });
-    const res = await withTimeout(new Promise((r) => s.emit('join', { name: 'CI ' + i, token: 'ci-token-' + i }, r)), 5000, 'Người chơi không vào được');
+    const res = await withTimeout(new Promise((r) => s.emit('join', { name: 'CI ' + i, token: 'ci-token-' + i, skin: i % 8 }, r)), 5000, 'Người chơi không vào được');
     if (!res || !res.ok) fail('Người chơi vào phòng bị lỗi: ' + JSON.stringify(res));
     clients.push(c);
   }
@@ -185,6 +188,8 @@ async function main() {
   ok(`${st.questions} câu hỏi được hỏi, ${st.answers} câu đã chấm`);
 
   host.emit('host:end', null, () => {});
+  await waitFor(() => st.victory === N, 3000, 'Không phải ai cũng thấy màn ăn mừng người thắng');
+  ok('Màn ăn mừng người chiến thắng');
   await waitFor(() => st.ended === N, 5000, 'Không phải ai cũng nhận được kết quả trận');
   if (st.ranking !== N) fail(`Bảng xếp hạng có ${st.ranking} người, mong đợi ${N}`);
   ok('Kết thúc trận, bảng xếp hạng đầy đủ');

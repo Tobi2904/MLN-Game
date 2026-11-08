@@ -3,11 +3,13 @@ const C = require('./config');
 
 const TAU = Math.PI * 2;
 const P = C.PLAYER;
+// Màu khăn quàng của từng người chơi
 const COLORS = [
-  '#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#38d9a9', '#4dabf7', '#748ffc', '#da77f2',
-  '#f783ac', '#a9e34b', '#3bc9db', '#ff8787', '#e599f7', '#63e6be', '#91a7ff', '#ffc078',
-  '#c0eb75', '#66d9e8', '#b197fc', '#faa2c1',
+  '#ff5a5f', '#3156f5', '#ffc93c', '#2ed3a0', '#9b5de5', '#f15bb5', '#00bbf9', '#fb8500',
+  '#80b918', '#ff006e', '#0f9d8f', '#a0522d', '#b5179e', '#d62828',
 ];
+const SKIN_COUNT = 8; // số linh vật (public/js/sprites.js)
+const pickSkin = (v) => (Number.isInteger(v) && v >= 0 && v < SKIN_COUNT ? v : (Math.random() * SKIN_COUNT) | 0);
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -75,7 +77,9 @@ class Game {
     this.questions = [];
     this.nextId = 1;
     this.nextOrbId = 1;
-    this.state = 'lobby'; // lobby | playing | ended
+    this.state = 'lobby'; // lobby | playing | finale | ended
+    this.victory = null;
+    this.finaleUntil = 0;
     this.duration = C.DEFAULT_MINUTES * 60;
     this.respawnWindow = this.duration * C.RESPAWN_WINDOW_FRAC;
     this.startAt = 0;
@@ -97,12 +101,13 @@ class Game {
   }
 
   // ================= Người chơi =================
-  createPlayer(token, name, socket) {
+  createPlayer(token, name, socket, skin) {
     const id = this.nextId++;
     const p = {
       id,
       token,
       name,
+      skin,
       color: COLORS[(id - 1) % COLORS.length],
       socket,
       connected: true,
@@ -174,10 +179,11 @@ class Game {
         old.disconnect(true);
       }
       if (this.state === 'lobby' && data.name) p.name = sanitizeName(data.name);
+      if (this.state === 'lobby' && data.skin !== undefined) p.skin = pickSkin(data.skin);
     } else {
       if (this.players.size >= C.MAX_PLAYERS) return { ok: false, error: `Phòng đã đầy (${C.MAX_PLAYERS} người)` };
       const t = token || 't' + Math.random().toString(36).slice(2);
-      p = this.createPlayer(t, sanitizeName(data.name), socket);
+      p = this.createPlayer(t, sanitizeName(data.name), socket, pickSkin(data.skin));
       // Vào muộn nhưng vẫn trong thời gian được hồi sinh -> cho vào trận luôn
       if (this.state === 'playing' && this.elapsed < this.respawnWindow) this.spawn(p);
     }
@@ -251,6 +257,7 @@ class Game {
     this.now = this.startAt;
     this.elapsed = 0;
     this.results = null;
+    this.victory = null;
     this.buildZone();
     this.updateZone();
     this.orbs.clear();
@@ -270,6 +277,7 @@ class Game {
   reset() {
     this.state = 'lobby';
     this.results = null;
+    this.victory = null;
     this.orbs.clear();
     this.orbAdds = [];
     this.orbDels = [];
@@ -284,9 +292,33 @@ class Game {
     console.log('[game] Về phòng chờ');
   }
 
-  endGame(reason) {
+  // Trận kết thúc: chốt bảng xếp hạng, ăn mừng người thắng vài giây rồi mới hiện kết quả
+  finish(reason) {
+    if (this.state === 'finale') return this.endGame(); // host bấm lần nữa: bỏ qua màn ăn mừng
     if (this.state !== 'playing') return;
+    this.results = this.computeResults(reason);
+    const w = this.results.ranking[0];
+    if (!w || C.FINALE_SEC <= 0) return this.endGame();
+    this.state = 'finale';
+    this.finaleUntil = nowSec() + C.FINALE_SEC;
+    for (const p of this.players.values()) {
+      p.answering = null;
+      p.swingStart = -1;
+    }
+    this.victory = { id: w.id, name: w.name, color: w.color, skin: w.skin, xp: w.xp, kills: w.kills, reason, ms: C.FINALE_SEC * 1000 };
+    this.io.to('all').emit('victory', this.victory);
+    console.log(`[game] Kết thúc (${reason}). Vô địch: ${w.name}`);
+  }
+
+  endGame() {
+    if (this.state !== 'playing' && this.state !== 'finale') return;
+    if (!this.results) this.results = this.computeResults('host');
     this.state = 'ended';
+    this.victory = null;
+    this.io.to('all').emit('ended', this.results);
+  }
+
+  computeResults(reason) {
     const inGame = [...this.players.values()].filter((p) => p.inGame);
     inGame.sort((a, b) => {
       const aa = !a.eliminated;
@@ -299,6 +331,7 @@ class Game {
       id: p.id,
       name: p.name,
       color: p.color,
+      skin: p.skin,
       place: i + 1,
       xp: p.xp,
       level: p.level,
@@ -325,10 +358,7 @@ class Game {
       scholar: best((r) => r.correct * 1000 + acc(r) * 100, (r) => r.correct > 0),
       sharp: best((r) => acc(r) * 1000 + r.correct, (r) => r.correct + r.wrong >= 5),
     };
-    this.results = { reason, ranking, awards, playedSec: Math.round(this.elapsed) };
-    this.io.to('all').emit('ended', this.results);
-    const w = ranking[0];
-    console.log(`[game] Kết thúc (${reason}). Vô địch: ${w ? w.name : '—'}`);
+    return { reason, ranking, awards, playedSec: Math.round(this.elapsed) };
   }
 
   // ================= Vòng bo =================
@@ -609,6 +639,7 @@ class Game {
     const t0 = performance.now();
     this.tickCount++;
     if (this.state === 'playing') this.step();
+    else if (this.state === 'finale') this.stepFinale();
     this.flushRoster();
     const ms = performance.now() - t0;
     const pf = this.perf;
@@ -723,8 +754,31 @@ class Game {
     if (this.tickCount % C.TICK_RATE === 0) this.broadcastLeaderboard();
   }
 
+  // Màn ăn mừng: mọi người vẫn đi lại được nhưng không ai mất máu, không chém, không hỏi
+  stepFinale() {
+    const now = nowSec();
+    const dt = Math.min(0.1, now - this.now);
+    this.now = now;
+    const M = C.MAP_SIZE;
+    for (const p of this.players.values()) {
+      if (!p.inGame || !p.alive) continue;
+      let ix = p.input.x;
+      let iy = p.input.y;
+      const mag = Math.hypot(ix, iy);
+      if (mag > 1) {
+        ix /= mag;
+        iy /= mag;
+      }
+      if (mag > 0.08) p.facing = Math.atan2(iy, ix);
+      p.x = clamp(p.x + ix * speedOf(p.level) * dt, 0, M);
+      p.y = clamp(p.y + iy * speedOf(p.level) * dt, 0, M);
+    }
+    if (now >= this.finaleUntil) return this.endGame();
+    this.broadcastState();
+  }
+
   checkEnd() {
-    if (this.elapsed >= this.duration) return this.endGame('time');
+    if (this.elapsed >= this.duration) return this.finish('time');
     if (this.elapsed < this.respawnWindow) return;
     let inGame = 0;
     let cont = 0;
@@ -733,7 +787,7 @@ class Game {
       inGame++;
       if (p.alive || (!p.eliminated && p.respawnAt)) cont++;
     }
-    if (inGame >= 2 && cont <= 1) this.endGame('last');
+    if (inGame >= 2 && cont <= 1) this.finish('last');
   }
 
   // ================= Gửi dữ liệu =================
@@ -781,7 +835,7 @@ class Game {
   }
 
   rosterData() {
-    return [...this.players.values()].map((p) => [p.id, p.name, p.color, p.connected ? 1 : 0]);
+    return [...this.players.values()].map((p) => [p.id, p.name, p.color, p.connected ? 1 : 0, p.skin]);
   }
 
   flushRoster() {
@@ -848,7 +902,8 @@ class Game {
       roster: this.rosterData(),
       orbs: [...this.orbs.values()].map((o) => [o.id, o.x, o.y]),
       zone: this.zoneData(),
-      results: this.results,
+      results: this.state === 'ended' ? this.results : null,
+      victory: this.state === 'finale' ? this.victory : null,
       me: p ? this.meData(p) : null,
     });
     if (p && p.answering && !p.answering.releaseAt) this.sendQuestion(p);
