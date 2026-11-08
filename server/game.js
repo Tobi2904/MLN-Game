@@ -33,6 +33,7 @@ const levelFromXp = (xp) => {
 const radiusOf = (L) => P.baseRadius + (L - 1) * P.radiusPerLevel;
 const swordOf = (L) => P.baseSword + (L - 1) * P.swordPerLevel;
 const speedOf = (L) => Math.max(P.minSpeed, P.baseSpeed - (L - 1) * P.speedPerLevel);
+const zoneR = (r) => (r * C.MAP_SIZE) / C.ZONE.baseMap; // bán kính bo theo cỡ bản đồ hiện tại
 
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) {
@@ -86,9 +87,8 @@ class Game {
     this.now = nowSec();
     this.elapsed = 0;
     this.kfs = [];
-    const M = C.MAP_SIZE;
-    const r0 = C.ZONE.keyframes[0].r;
-    this.zone = { x: M / 2, y: M / 2, r: r0, nx: M / 2, ny: M / 2, nr: r0, shrinking: false, until: -1 };
+    this.zone = {};
+    this.resetZone();
     this.results = null;
     this.rosterDirty = false;
     this.lastRosterAt = 0;
@@ -285,9 +285,7 @@ class Game {
       if (!p.connected) this.removePlayer(p);
       else this.resetPlayerStats(p);
     }
-    const M = C.MAP_SIZE;
-    const r0 = C.ZONE.keyframes[0].r;
-    Object.assign(this.zone, { x: M / 2, y: M / 2, r: r0, nx: M / 2, ny: M / 2, nr: r0, shrinking: false, until: -1 });
+    this.resetZone();
     this.broadcastInit();
     console.log('[game] Về phòng chờ');
   }
@@ -362,9 +360,22 @@ class Game {
   }
 
   // ================= Vòng bo =================
+  resetZone() {
+    const M = C.MAP_SIZE;
+    const r0 = zoneR(C.ZONE.keyframes[0].r);
+    Object.assign(this.zone, { x: M / 2, y: M / 2, r: r0, nx: M / 2, ny: M / 2, nr: r0, shrinking: false, until: -1 });
+  }
+
+  // Quản trò đổi cài đặt ở phòng chờ: cập nhật bo theo bản đồ mới và gửi cấu hình mới cho mọi máy
+  settingsChanged() {
+    if (this.state !== 'lobby') return;
+    this.resetZone();
+    this.broadcastInit();
+  }
+
   buildZone() {
     const M = C.MAP_SIZE;
-    const kfs = C.ZONE.keyframes.map((k) => ({ at: k.at * this.duration, r: k.r, x: M / 2, y: M / 2 }));
+    const kfs = C.ZONE.keyframes.map((k) => ({ at: k.at * this.duration, r: zoneR(k.r), x: M / 2, y: M / 2 }));
     for (let i = 1; i < kfs.length; i++) {
       const prev = kfs[i - 1];
       const k = kfs[i];
@@ -586,9 +597,10 @@ class Game {
   targetOrbs() {
     let alive = 0;
     for (const p of this.players.values()) if (p.alive) alive++;
-    const byPlayers = Math.round(alive * C.ORBS.perPlayer + C.ORBS.base);
-    const byArea = Math.floor((Math.PI * this.zone.r ** 2) / C.ORBS.areaPer);
-    return clamp(Math.min(byPlayers, byArea), C.ORBS.min, C.ORBS.max);
+    const d = C.ORB_DENSITY;
+    const byPlayers = Math.round((alive * C.ORBS.perPlayer + C.ORBS.base) * d);
+    const byArea = Math.floor((Math.PI * this.zone.r ** 2 * d) / C.ORBS.areaPer);
+    return clamp(Math.min(byPlayers, byArea), C.ORBS.min, Math.round(C.ORBS.max * d));
   }
 
   addOrb() {

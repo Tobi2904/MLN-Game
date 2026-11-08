@@ -51,7 +51,11 @@
           </select>
         </label>
         <button class="btn primary big" id="startBtn" type="button"><svg class="ic"><use href="/img/icons.svg#play"/></svg>Bắt đầu</button>
-        <button class="btn ghost" id="reloadBtn" type="button"><svg class="ic"><use href="/img/icons.svg#refresh"/></svg>Tải lại câu hỏi</button>
+        <div class="ctrl-row">
+          <button class="btn ghost" id="setBtn" type="button"><svg class="ic"><use href="/img/icons.svg#sliders"/></svg>Cài đặt trận</button>
+          <button class="btn ghost" id="reloadBtn" type="button"><svg class="ic"><use href="/img/icons.svg#refresh"/></svg>Tải lại câu hỏi</button>
+        </div>
+        <button class="set-summary" id="setSummary" type="button" aria-label="Mở cài đặt trận"></button>
         <div class="toggles">
           <button class="icon-btn sound-toggle" type="button" aria-label="Bật hoặc tắt hiệu ứng âm thanh"><svg class="ic"><use href="/img/icons.svg#volume"/></svg></button>
           <button class="icon-btn music-toggle" type="button" aria-label="Bật hoặc tắt nhạc nền"><svg class="ic"><use href="/img/icons.svg#music"/></svg></button>
@@ -60,6 +64,31 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== Cài đặt trận ===== -->
+  <div id="setModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <form class="set-box" id="setForm" autocomplete="off">
+      <div class="set-head">
+        <h2 id="setTitle"><svg class="ic"><use href="/img/icons.svg#sliders"/></svg>Cài đặt trận</h2>
+        <span class="set-note">Áp dụng từ ván tiếp theo, máy chủ khởi động lại vẫn giữ</span>
+        <button class="icon-btn" type="button" id="setClose" aria-label="Đóng"><svg class="ic"><use href="/img/icons.svg#cross"/></svg></button>
+      </div>
+      <div class="set-body">
+        <div class="set-col" id="setColA"></div>
+        <div class="set-col" id="setColB"></div>
+        <figure class="set-preview">
+          <canvas id="setPreview"></canvas>
+          <figcaption>Tầm chém theo cấp, cùng tỉ lệ</figcaption>
+        </figure>
+      </div>
+      <div class="set-foot">
+        <button class="btn ghost small" type="button" id="setReset"><svg class="ic"><use href="/img/icons.svg#refresh"/></svg>Khôi phục mặc định</button>
+        <span class="set-msg" id="setMsg" role="status"></span>
+        <button class="btn ghost" type="button" id="setCancel">Huỷ</button>
+        <button class="btn primary" type="submit"><svg class="ic"><use href="/img/icons.svg#check"/></svg>Lưu cài đặt</button>
+      </div>
+    </form>
+  </div>
 
   <!-- ===== Trong trận ===== -->
   <section id="hGame" class="hidden">

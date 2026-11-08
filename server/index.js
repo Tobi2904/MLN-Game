@@ -9,6 +9,9 @@ const QRCode = require('qrcode');
 const C = require('./config');
 const { Game } = require('./game');
 const { loadQuestions } = require('./questions');
+const Settings = require('./settings');
+
+Settings.load(); // cài đặt quản trò đã lưu (nếu có) — phải nạp trước khi tạo Game
 
 const app = express();
 const server = http.createServer(app);
@@ -97,6 +100,15 @@ io.on('connection', (socket) => {
     }
     game.addHost(socket);
     socket.emit('questions', questionStatus);
+    socket.emit('settings', Settings.payload());
+    // Đổi cài đặt trận: chỉ khi đang ở phòng chờ để không lệch giữa các máy giữa trận
+    socket.on('host:settings', (d, ack) => {
+      if (game.state !== 'lobby') return reply(ack, { ok: false, error: 'Chỉ đổi cài đặt được ở phòng chờ' });
+      const res = d && d.reset ? Settings.reset() : Settings.update(d && d.values);
+      game.settingsChanged();
+      for (const h of game.hosts) h.emit('settings', res.settings);
+      reply(ack, res);
+    });
     socket.on('host:start', (d, ack) => reply(ack, game.start(d && d.minutes)));
     socket.on('host:end', (d, ack) => {
       game.finish('host');

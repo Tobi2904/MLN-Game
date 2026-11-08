@@ -132,21 +132,20 @@ Script in ra số snapshot mỗi giây mỗi bot (mục tiêu ~20) và thời gi
 
 ## 6. Tinh chỉnh
 
-Các thông số hay chỉnh đặt thẳng trong `.env` trên VPS (`nano ~/philo-arena/.env` rồi `pm2 restart philo-arena`), không cần sửa code. Bỏ trống thì dùng mặc định:
+Các thông số hay chỉnh nằm ngay trên **trang quản trò**: ở phòng chờ bấm **Cài đặt trận**, kéo thanh trượt rồi bấm **Lưu cài đặt**. Bên phải có hình xem trước tầm chém ở cấp 1 / 5 / 10. Cài đặt áp dụng từ ván tiếp theo, được lưu vào `data/settings.json` trên VPS nên khởi động lại hay deploy lại vẫn giữ; bấm **Khôi phục mặc định** để về như cũ. Chỉ đổi được khi đang ở phòng chờ.
 
-| Biến | Mặc định | Ý nghĩa |
+| Mục | Mặc định | Ý nghĩa |
 |---|---|---|
-| `MAP_SIZE` | 2400 | Cạnh bản đồ (1200–4000). Vòng bo tự co giãn theo. Lớp ít người thì giảm xuống 1800–2000 cho đông vui |
-| `ORB_DENSITY` | 1 | Mật độ bong bóng câu hỏi (0.3–3). 1.5 = nhiều hơn 50% |
-| `SWORD_BASE` | 28 | Độ dài kiếm lúc cấp 1 (10–80; bản cũ là 42) |
-| `SWORD_PER_LEVEL` | 13 | Mỗi lần lên cấp kiếm dài thêm (0–30). Càng lớn thì trả lời câu hỏi càng lợi |
-| `ANSWER_SHIELD` | 3 | Giây bất tử sau khi trả lời xong (0–10; bản cũ là 0.8) |
-| `SPAWN_SHIELD` | 3 | Giây bất tử lúc mới vào / hồi sinh |
-| `KILL_MIN_XP` | 20 | XP tối thiểu khi hạ gục (câu đúng được 40; bản cũ là 40) |
-| `RESPAWN_WINDOW` | 0.2 | Phần đầu trận được hồi sinh (0.2 = 20%; 0 = không hồi sinh) |
-| `RESPAWN_DELAY` | 3 | Giây chờ hồi sinh |
-| `RESPAWN_KEEP_XP` | 0.5 | Tỉ lệ XP giữ lại khi hồi sinh |
-| `FINALE_SEC` | 6 | Giây ăn mừng người thắng (0 = bỏ qua) |
+| Kích thước bản đồ | 2400 | 1200–4000. Vòng bo tự co giãn theo. Lớp ít người thì giảm xuống 1800–2000 cho đông vui |
+| Mật độ câu hỏi | ×1 | 0,3–3. ×1,5 = nhiều bong bóng hơn 50% |
+| Độ dài kiếm lúc đầu | 28 | 10–80 (bản cũ là 42) |
+| Kiếm dài thêm mỗi cấp | +13 | 0–30. Càng lớn thì trả lời câu hỏi càng lợi |
+| XP tối thiểu khi hạ gục | 20 | Câu đúng được 40 (bản cũ là 40) |
+| Bất tử sau khi trả lời | 3 giây | 0–10 (bản cũ là 0,8). Chém người khác thì mất khiên |
+| Bất tử lúc mới vào / hồi sinh | 3 giây | 0–10 |
+| Được hồi sinh trong | 20% đầu trận | 0% = không hồi sinh |
+| Chờ hồi sinh / giữ lại XP | 3 giây / 50% | |
+| Màn ăn mừng người thắng | 6 giây | 0 = bỏ qua |
 
 Các con số khác (tốc độ, XP mỗi câu, thời gian trả lời, lịch thu bo, sát thương bo…) nằm trong `server/config.js`, có chú thích.
 

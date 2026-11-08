@@ -13,6 +13,7 @@ const fs = require('fs');
 const vm = require('vm');
 const { spawn } = require('child_process');
 const { io } = require('socket.io-client');
+const os = require('os');
 
 const ROOT = path.join(__dirname, '..');
 const PORT = 6000 + Math.floor(Math.random() * 1000);
@@ -78,10 +79,12 @@ async function main() {
   }
   ok('JS phía trình duyệt không lỗi cú pháp');
 
-  // 3. Khởi động server
+  // 3. Khởi động server (cài đặt quản trò ghi ra file tạm, không đụng data/settings.json thật)
+  const SETTINGS_FILE = path.join(os.tmpdir(), `pa-settings-${PORT}.json`);
+  try { fs.unlinkSync(SETTINGS_FILE); } catch (e) { /* chưa có */ }
   server = spawn(process.execPath, ['server/index.js'], {
     cwd: ROOT,
-    env: { ...process.env, PORT: String(PORT), HOST_KEY: KEY, PUBLIC_URL: '', FINALE_SEC: '1' },
+    env: { ...process.env, PORT: String(PORT), HOST_KEY: KEY, PUBLIC_URL: '', FINALE_SEC: '1', SETTINGS_FILE: SETTINGS_FILE },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   server.stdout.on('data', (d) => serverLog.push(d.toString()));
@@ -119,6 +122,7 @@ async function main() {
     const s = connect();
     const c = { s, id: null, pos: null, orbs: new Map() };
     s.on('init', (d) => {
+      c.cfg = d.cfg;
       c.id = d.you;
       c.orbs = new Map(d.orbs.map((o) => [o[0], o]));
     });
@@ -147,11 +151,24 @@ async function main() {
   ok(`${N} người chơi vào phòng chờ`);
 
   const host = connect({ auth: { role: 'host', key: KEY } });
+  const set0 = await withTimeout(new Promise((res) => host.once('settings', res)), 5000, 'Host không nhận được cài đặt trận');
+  if (!set0.values || set0.values.swordBase !== set0.defaults.swordBase) fail('Cài đặt ban đầu sai: ' + JSON.stringify(set0));
+  const upd = await withTimeout(new Promise((res) => host.emit('host:settings', { values: { swordBase: 24, mapSize: 2000, answerShield: 999 } }, res)), 5000, 'Đổi cài đặt không phản hồi');
+  if (!upd.ok || upd.settings.values.swordBase !== 24 || upd.settings.values.answerShield !== 10) fail('Đổi cài đặt sai: ' + JSON.stringify(upd));
+  await sleep(300);
+  if (clients[0].cfg.player.baseSword !== 24 || clients[0].cfg.mapSize !== 2000) fail('Người chơi không nhận cấu hình mới');
+  if (!fs.existsSync(SETTINGS_FILE)) fail('Cài đặt không được lưu ra file');
+  const rs = await withTimeout(new Promise((res) => host.emit('host:settings', { reset: true }, res)), 5000, 'Khôi phục mặc định không phản hồi');
+  if (!rs.ok || rs.settings.values.swordBase !== set0.defaults.swordBase || fs.existsSync(SETTINGS_FILE)) fail('Khôi phục mặc định sai');
+  ok('Quản trò đổi, lưu và khôi phục cài đặt trận');
+
   const started = await withTimeout(
-    new Promise((res) => host.once('init', () => host.emit('host:start', { minutes: 1 }, res))),
+    new Promise((res) => host.emit('host:start', { minutes: 1 }, res)),
     5000,
     'Host không bắt đầu được trận'
   );
+  const blocked = await withTimeout(new Promise((res) => host.emit('host:settings', { values: { swordBase: 60 } }, res)), 5000, 'Đổi cài đặt giữa trận không phản hồi');
+  if (blocked.ok) fail('Đổi được cài đặt giữa trận');
   if (!started || !started.ok) fail('Bắt đầu trận lỗi: ' + JSON.stringify(started));
   ok('Host bắt đầu trận');
 

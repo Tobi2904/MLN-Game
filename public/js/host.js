@@ -136,6 +136,7 @@
       S.revealPodium($('hPodium'), Sfx);
     });
     s.on('questions', renderQStatus);
+    s.on('settings', (d) => onSettings(d));
     s.on('stats', (st) => {
       $('hStats').textContent = `Kết nối ${st.connected}/${st.players} · tick ${st.tickAvg}ms (max ${st.tickMax}) · RAM ${st.mem}MB`;
     });
@@ -168,6 +169,7 @@
     H.lb = null;
     H.cam = null;
     hideVictory();
+    if (d.state !== 'lobby') closeSettings();
     $('hFeed').textContent = '';
     $('hLb').textContent = '';
     if (d.state === 'lobby') show('hLobby');
@@ -324,6 +326,249 @@
     if (H.state === 'finale' || confirm('Kết thúc trận ngay bây giờ?')) H.socket.emit('host:end', null, () => {});
   });
   $('resetBtn').addEventListener('click', () => H.socket.emit('host:reset', null, () => {}));
+
+  // ================= Cài đặt trận =================
+  const sec = (v) => `${String(v).replace('.', ',')} giây`;
+  const pct = (v) => `${Math.round(v * 100)}%`;
+  const SET_GROUPS = [
+    ['A', 'Bản đồ và câu hỏi', 'expand', [
+      ['mapSize', 'Kích thước bản đồ', (v) => `${v} · ${v < 1900 ? 'nhỏ' : v <= 2800 ? 'vừa' : 'lớn'}`, () => 'Bản đồ nhỏ thì mọi người gặp nhau nhiều hơn'],
+      ['orbDensity', 'Mật độ câu hỏi', (v) => `×${v.toFixed(1).replace('.', ',')}`, () => 'Số bong bóng câu hỏi trên bản đồ'],
+    ]],
+    ['A', 'Kiếm', 'sword', [
+      ['swordBase', 'Độ dài kiếm lúc đầu', (v) => String(v), () => 'Kiếm ngắn thì phải trả lời câu hỏi để lên cấp mới chém xa'],
+      ['swordPerLevel', 'Kiếm dài thêm mỗi cấp', (v) => `+${v}`, () => 'Càng lớn thì trả lời câu hỏi càng có lợi'],
+      ['killMinXp', 'XP tối thiểu khi hạ gục', (v) => `${v} XP`, () => 'Mỗi câu trả lời đúng được 40 XP'],
+    ]],
+    ['B', 'Bất tử', 'shield', [
+      ['answerShield', 'Sau khi trả lời câu hỏi', (v) => (v ? sec(v) : 'Tắt'), () => 'Chém người khác thì mất khiên ngay'],
+      ['spawnShield', 'Lúc mới vào hoặc hồi sinh', (v) => (v ? sec(v) : 'Tắt'), () => ''],
+    ]],
+    ['B', 'Hồi sinh', 'refresh', [
+      ['respawnWindow', 'Được hồi sinh trong', (v) => (v ? `${pct(v)} đầu trận` : 'Tắt'), (v) => {
+        const m = +$('durSel').value;
+        const s = Math.round(v * m * 60);
+        return v ? `Với trận ${m} phút: ${Math.floor(s / 60)} phút ${s % 60 ? (s % 60) + ' giây ' : ''}đầu. Sau đó chết là bị loại` : 'Chết là bị loại luôn';
+      }],
+      ['respawnDelay', 'Thời gian chờ hồi sinh', sec, () => ''],
+      ['respawnKeepXp', 'Giữ lại XP khi hồi sinh', pct, () => ''],
+    ]],
+    ['B', 'Kết thúc', 'trophy', [
+      ['finaleSec', 'Màn ăn mừng người thắng', (v) => (v ? sec(v) : 'Tắt'), () => ''],
+    ]],
+  ];
+  const SET_FIELDS = new Map();
+  const SetUI = { data: null, open: false, raf: 0 };
+
+  for (const [col, title, icon, fields] of SET_GROUPS) {
+    const g = S.el('fieldset', 'set-group');
+    const lg = S.el('legend');
+    lg.append(S.icon(icon), document.createTextNode(title));
+    g.append(lg);
+    for (const [k, label, fmt, hint] of fields) {
+      const wrap = S.el('div', 'set-field');
+      const top = S.el('div', 'set-top');
+      const lab = S.el('label', null, label);
+      lab.htmlFor = 'set_' + k;
+      const out = S.el('output', 'set-val');
+      const def = S.el('button', 'set-def');
+      def.type = 'button';
+      top.append(lab, def, out);
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.id = 'set_' + k;
+      const h = S.el('div', 'set-hint');
+      wrap.append(top, input, h);
+      g.append(wrap);
+      const f = { input, out, def, h, fmt, hint };
+      SET_FIELDS.set(k, f);
+      input.addEventListener('input', () => {
+        paintField(k);
+        $('setMsg').textContent = '';
+      });
+      def.addEventListener('click', () => {
+        input.value = SetUI.data.defaults[k];
+        paintField(k);
+      });
+    }
+    $(col === 'A' ? 'setColA' : 'setColB').append(g);
+  }
+
+  function paintField(k) {
+    const f = SET_FIELDS.get(k);
+    const v = +f.input.value;
+    const d = SetUI.data && SetUI.data.defaults[k];
+    f.out.textContent = f.fmt(v);
+    const changed = d !== undefined && Math.abs(v - d) > 1e-9;
+    f.def.textContent = changed ? `Mặc định ${f.fmt(d)}` : '';
+    f.def.hidden = !changed;
+    f.def.title = 'Đặt lại về mặc định';
+    f.h.textContent = f.hint(v);
+    f.input.style.setProperty('--p', ((v - +f.input.min) / (+f.input.max - +f.input.min)) * 100 + '%');
+  }
+
+  function fillForm(values) {
+    for (const [k, f] of SET_FIELDS) {
+      const [min, max, step] = SetUI.data.limits[k];
+      Object.assign(f.input, { min, max, step });
+      f.input.value = values[k];
+      paintField(k);
+    }
+  }
+
+  function formValues() {
+    const v = {};
+    for (const [k, f] of SET_FIELDS) v[k] = +f.input.value;
+    return v;
+  }
+
+  function renderSummary() {
+    const el = $('setSummary');
+    el.textContent = '';
+    if (!SetUI.data) return;
+    const v = SetUI.data.values;
+    const items = [
+      ['expand', `Bản đồ ${v.mapSize}`],
+      ['question', `Câu hỏi ×${v.orbDensity.toFixed(1).replace('.', ',')}`],
+      ['sword', `Kiếm ${v.swordBase} +${v.swordPerLevel}/cấp`],
+      ['shield', `Khiên ${String(v.answerShield).replace('.', ',')}s`],
+      ['refresh', v.respawnWindow ? `Hồi sinh ${pct(v.respawnWindow)}` : 'Không hồi sinh'],
+    ];
+    for (const [ic, t] of items) el.append(S.iconText('span', 'set-chip', ic, t));
+  }
+
+  function onSettings(d) {
+    SetUI.data = d;
+    renderSummary();
+    if (!SetUI.open) fillForm(d.values);
+  }
+
+  function openSettings() {
+    if (!SetUI.data) return;
+    fillForm(SetUI.data.values);
+    $('setMsg').textContent = '';
+    $('setModal').classList.remove('hidden');
+    SetUI.open = true;
+    drawPreviewLoop();
+    $('set_mapSize').focus();
+  }
+  function closeSettings() {
+    $('setModal').classList.add('hidden');
+    SetUI.open = false;
+    cancelAnimationFrame(SetUI.raf);
+  }
+
+  $('setBtn').addEventListener('click', openSettings);
+  $('setSummary').addEventListener('click', openSettings);
+  $('setClose').addEventListener('click', closeSettings);
+  $('setCancel').addEventListener('click', closeSettings);
+  $('setModal').addEventListener('pointerdown', (e) => {
+    if (e.target === $('setModal')) closeSettings();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && SetUI.open) closeSettings();
+  });
+  $('durSel').addEventListener('change', () => SET_FIELDS.has('respawnWindow') && SetUI.data && paintField('respawnWindow'));
+
+  $('setForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    $('setMsg').textContent = 'Đang lưu…';
+    H.socket.emit('host:settings', { values: formValues() }, (r) => {
+      if (!r || !r.ok) {
+        $('setMsg').textContent = (r && r.error) || 'Không lưu được';
+        return;
+      }
+      SetUI.data = r.settings;
+      renderSummary();
+      closeSettings();
+      Sfx.play('tap');
+      if (!r.saved) alert('Đã áp dụng nhưng không ghi được file cài đặt: khởi động lại máy chủ sẽ về mặc định.');
+    });
+  });
+  $('setReset').addEventListener('click', () => {
+    H.socket.emit('host:settings', { reset: true }, (r) => {
+      if (!r || !r.ok) {
+        $('setMsg').textContent = (r && r.error) || 'Không khôi phục được';
+        return;
+      }
+      SetUI.data = r.settings;
+      fillForm(r.settings.values);
+      renderSummary();
+      $('setMsg').textContent = 'Đã khôi phục mặc định';
+    });
+  });
+
+  // Xem trước: linh vật cấp 1 / 5 / 10 vung kiếm, cùng một tỉ lệ để so độ dài
+  function drawPreviewLoop() {
+    cancelAnimationFrame(SetUI.raf);
+    const step = () => {
+      if (!SetUI.open) return;
+      drawPreview();
+      SetUI.raf = requestAnimationFrame(step);
+    };
+    step();
+  }
+  function drawPreview() {
+    const cv = $('setPreview');
+    if (!H.cfg || !cv.clientWidth) return;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const W = cv.clientWidth;
+    const Hh = cv.clientHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) {
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(Hh * dpr);
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, Hh);
+    const v = formValues();
+    const saved = S.cfg;
+    S.cfg = { ...H.cfg, player: { ...H.cfg.player, baseSword: v.swordBase, swordPerLevel: v.swordPerLevel } };
+    try {
+      const levels = [1, 5, 10];
+      const rowH = Hh / levels.length;
+      const x0 = 46;
+      const maxReach = Math.max(...levels.map((L) => S.radiusOf(L) + S.swordOf(L)));
+      const r10 = S.radiusOf(levels[levels.length - 1]);
+      // linh vật cao ~116 đơn vị khung (66 phía trên tâm, 50 phía dưới tính cả bóng), 1 đơn vị = r/36
+      const sc = Math.min(1.2, (W - x0 - 22) / maxReach, (rowH - 32) / ((116 / 36) * r10));
+      const arc = H.cfg.swing.arc;
+      const t = performance.now() / 1000;
+      levels.forEach((L, i) => {
+        const top = i * rowH;
+        const reach = Math.round(S.radiusOf(L) + S.swordOf(L));
+        ctx.font = `800 13px ${S.FONT}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = S.C.ink;
+        ctx.fillText(`Cấp ${L}`, 8, top + 8);
+        ctx.font = `600 12px ${S.FONT}`;
+        ctx.fillStyle = '#4a4f7d';
+        ctx.fillText(`tầm chém ${reach}`, 62, top + 9);
+        if (i) {
+          ctx.fillStyle = '#dde3fb';
+          ctx.fillRect(8, top, W - 16, 1.5);
+        }
+        ctx.save();
+        ctx.translate(x0, top + 28 + (66 / 36) * S.radiusOf(L) * sc);
+        // Vạch tầm chém
+        ctx.beginPath();
+        ctx.arc(0, 0, reach * sc, -0.32, 0.32);
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = S.C.coral;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.scale(sc, sc);
+        // Hướng mặt lệch lên để kiếm lúc nghỉ nằm ngang, không vẽ vệt chém
+        S.drawPlayer(ctx, { id: -100 - L, x: 0, y: 0, f: arc * 0.85, lv: L, sw: 0, fl: 0, hp: 100, mv: false },
+          { name: '', color: '#ff5a5f', skin: 0 }, { t, scale: sc, names: false, me: false });
+        ctx.restore();
+      });
+    } finally {
+      S.cfg = saved;
+    }
+  }
 
   // Phím F: bật/tắt toàn màn hình
   addEventListener('keydown', (e) => {

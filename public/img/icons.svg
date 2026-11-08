@@ -70,6 +70,12 @@
   <symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M7 4.5L19.5 12L7 19.5Z" fill="currentColor"/>
   </symbol>
+  <symbol id="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 6H13.5M18.5 6H20M4 12H7.5M12.5 12H20M4 18H15.5"/>
+    <circle cx="16" cy="6" r="2.5"/>
+    <circle cx="10" cy="12" r="2.5"/>
+    <circle cx="18" cy="18" r="2.5"/>
+  </symbol>
   <symbol id="refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 12A8 8 0 1 1 17.7 6.3"/>
     <path d="M20 3.5V8H15.5"/>

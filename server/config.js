@@ -19,10 +19,7 @@ const path = require('path');
 const num = (v, d) => (v !== undefined && v !== '' && Number.isFinite(+v) ? +v : d);
 const env = (k, d, min, max) => Math.min(max, Math.max(min, num(process.env[k], d)));
 
-// Các thông số chỉnh được trong .env (xem .env.example). Giá trị ngoài khoảng cho phép sẽ bị kẹp lại.
-const MAP_SIZE = Math.round(env('MAP_SIZE', 2400, 1200, 4000));
-const MAP_SCALE = MAP_SIZE / 2400; // vòng bo co giãn theo bản đồ
-const ORB_DENSITY = env('ORB_DENSITY', 1, 0.3, 3);
+// Các giá trị env(...) là mặc định; quản trò chỉnh lại được trên trang /host (xem server/settings.js).
 
 module.exports = {
   PORT: num(process.env.PORT, 3000),
@@ -32,14 +29,15 @@ module.exports = {
   MAX_PLAYERS: num(process.env.MAX_PLAYERS, 80),
 
   TICK_RATE: 20, // số lần cập nhật / giây
-  MAP_SIZE,
+  MAP_SIZE: Math.round(env('MAP_SIZE', 2400, 1200, 4000)),
+  ORB_DENSITY: env('ORB_DENSITY', 1, 0.3, 3), // nhân số bong bóng câu hỏi
   DEFAULT_MINUTES: 15,
 
   RESPAWN_WINDOW_FRAC: env('RESPAWN_WINDOW', 0.2, 0, 1), // 20% đầu trận (3 phút / 15 phút) chết được hồi sinh
   RESPAWN_DELAY: env('RESPAWN_DELAY', 3, 1, 15), // giây
   RESPAWN_KEEP_XP: env('RESPAWN_KEEP_XP', 0.5, 0, 1), // hồi sinh giữ lại 50% XP
   SPAWN_SHIELD: env('SPAWN_SHIELD', 3, 0, 10), // giây bất tử khi vừa xuất hiện
-  FINALE_SEC: num(process.env.FINALE_SEC, 6), // màn ăn mừng người thắng trước khi hiện bảng xếp hạng
+  FINALE_SEC: env('FINALE_SEC', 6, 0, 15), // màn ăn mừng người thắng trước khi hiện bảng xếp hạng
 
   PLAYER: {
     baseRadius: 22,
@@ -82,26 +80,29 @@ module.exports = {
   },
 
   ORBS: {
-    base: 8 * ORB_DENSITY,
-    perPlayer: 1.3 * ORB_DENSITY,
-    areaPer: 25000 / ORB_DENSITY, // tối đa 1 quả cầu / 25.000 đơn vị diện tích bo
+    // Các số dưới đây ứng với ORB_DENSITY = 1
+    base: 8,
+    perPlayer: 1.3,
+    areaPer: 25000, // tối đa 1 quả cầu / 25.000 đơn vị diện tích bo
     min: 3,
-    max: Math.round(90 * ORB_DENSITY),
+    max: 90,
   },
 
   ZONE: {
     dpsMin: 5, // máu mất / giây ở ngoài bo (đầu trận)
     dpsMax: 30, // cuối trận
     // Mốc thời gian theo tỉ lệ thời lượng trận. Hai mốc liền nhau cùng bán kính = bo đứng yên.
+    // Bán kính tính cho bản đồ 2400; bản đồ cỡ khác sẽ tự co giãn theo tỉ lệ.
+    baseMap: 2400,
     keyframes: [
-      { at: 0.0, r: 1700 * MAP_SCALE },
-      { at: 0.2, r: 1700 * MAP_SCALE },
-      { at: 0.4, r: 900 * MAP_SCALE },
-      { at: 0.5, r: 900 * MAP_SCALE },
-      { at: 0.7, r: 420 * MAP_SCALE },
-      { at: 0.78, r: 420 * MAP_SCALE },
-      { at: 0.93, r: 110 * MAP_SCALE },
-      { at: 1.0, r: 110 * MAP_SCALE },
+      { at: 0.0, r: 1700 },
+      { at: 0.2, r: 1700 },
+      { at: 0.4, r: 900 },
+      { at: 0.5, r: 900 },
+      { at: 0.7, r: 420 },
+      { at: 0.78, r: 420 },
+      { at: 0.93, r: 110 },
+      { at: 1.0, r: 110 },
     ],
   },
 };
