@@ -75,7 +75,7 @@ io.on('connection', (socket) => {
 
   if (auth.role === 'host') {
     if (auth.key !== C.HOST_KEY) {
-      socket.emit('hostError', 'Sai mã host');
+      socket.emit('hostError', 'Sai mật khẩu quản trò');
       socket.disconnect(true);
       return;
     }
