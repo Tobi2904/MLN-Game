@@ -100,6 +100,8 @@
   function showScreen(id) {
     for (const s of SCREENS) $(s).classList.toggle('hidden', s !== id);
     $('hud').classList.toggle('hidden', id !== null);
+    // Ẩn khung vẽ trận khi ở màn khác, nếu không khung hình cuối (camera zoom vào người thắng) sẽ lộ sau màn kết quả
+    $('game').classList.toggle('hidden', id !== null);
     if (id) $(id).scrollTop = 0;
     if (id === null) resize();
   }
