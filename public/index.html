@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Đấu Trường Triết Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="player">
+  <canvas id="game"></canvas>
+  <div id="vignette" class="hidden"></div>
+
+  <!-- ===== HUD trong trận ===== -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="card lvcard">
+        <div class="lvrow">
+          <span class="lvbadge" id="hudLv">1</span>
+          <div class="xpbar"><div id="hudXp"></div></div>
+        </div>
+        <div class="statrow">
+          <span title="Hạ gục">⚔️ <b id="hudKills">0</b></span>
+          <span title="Câu đúng">✅ <b id="hudCorrect">0</b></span>
+          <span title="Hạng">🏆 #<b id="hudRank">–</b></span>
+        </div>
+      </div>
+      <div class="card hpcard hidden" id="hpCard"><div class="hpbar"><div id="hudHp"></div></div></div>
+      <div class="zone-msg" id="zoneMsg"></div>
+    </div>
+    <div class="hud-right">
+      <div class="card toprow"><span id="hudTime">0:00</span><span>👤 <b id="hudAlive">0</b></span></div>
+      <canvas id="minimap"></canvas>
+      <ol class="card mini-lb" id="miniLb"></ol>
+    </div>
+    <div id="feed"></div>
+    <div id="centerMsg"></div>
+    <div id="specMsg" class="hidden"></div>
+    <button id="attackBtn" aria-label="Chém"><span>⚔️</span></button>
+    <div id="ping"></div>
+  </div>
+
+  <!-- ===== Màn hình vào game ===== -->
+  <section id="screenJoin" class="screen">
+    <div class="panel">
+      <div class="logo">⚔️📜</div>
+      <h1 class="title">Đấu Trường<br><span>Triết Học</span></h1>
+      <p class="sub">Trả lời đúng để kiếm dài ra · Hạ gục đối thủ · Sống sót đến cuối cùng!</p>
+      <form id="joinForm" autocomplete="off">
+        <input id="nameInput" maxlength="16" placeholder="Nhập tên của bạn" required>
+        <button type="submit" class="btn primary">Vào đấu trường</button>
+      </form>
+      <div class="err" id="joinErr"></div>
+      <ul class="howto">
+        <li><b>🕹️</b> Đặt ngón tay lên màn hình rồi kéo để di chuyển</li>
+        <li><b>⚔️</b> Bấm nút kiếm bên phải để chém</li>
+        <li><b>❓</b> Chạm quả cầu vàng để trả lời câu hỏi — đúng thì kiếm dài ra</li>
+        <li><b>⭕</b> Ở trong vòng bo, đừng để bị loại!</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Phòng chờ ===== -->
+  <section id="screenLobby" class="screen hidden">
+    <div class="panel">
+      <div class="logo small">⏳</div>
+      <h2>Đã vào phòng chờ</h2>
+      <div class="me-chip" id="lobbyName"></div>
+      <div class="big-count"><b id="lobbyCount">0</b> người đã vào</div>
+      <p class="sub pulse">Chờ người dẫn trò bắt đầu…</p>
+      <ul class="howto">
+        <li><b>🕹️</b> Kéo ngón tay để di chuyển, bấm ⚔️ để chém</li>
+        <li><b>❓</b> Đang trả lời câu hỏi thì được khiên bảo vệ</li>
+        <li><b>🔥</b> Đúng liên tiếp được thưởng thêm XP</li>
+        <li><b>💀</b> 20% thời gian đầu chết được hồi sinh, sau đó là bị loại</li>
+      </ul>
+      <button class="btn ghost" id="renameBtn">Đổi tên</button>
+    </div>
+  </section>
+
+  <!-- ===== Câu hỏi ===== -->
+  <div id="qModal" class="modal hidden">
+    <div class="qbox">
+      <div class="qtimer"><div id="qTimerBar"></div></div>
+      <div class="qhead"><span>❓ Câu hỏi triết học</span><span id="qStreak"></span></div>
+      <div class="qtext" id="qText"></div>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfeedback" id="qFeedback"></div>
+      <div class="qexplain hidden" id="qExplain"></div>
+      <div class="qshield">🛡️ Bạn đang được bảo vệ khi trả lời</div>
+    </div>
+  </div>
+
+  <!-- ===== Bị hạ gục ===== -->
+  <div id="deadOverlay" class="overlay hidden">
+    <div class="panel small">
+      <div class="logo small">💀</div>
+      <h2 id="deadTitle"></h2>
+      <p class="sub" id="deadSub"></p>
+      <button class="btn ghost hidden" id="spectateBtn">👀 Xem trận</button>
+    </div>
+  </div>
+
+  <!-- ===== Kết thúc ===== -->
+  <section id="screenEnd" class="screen hidden">
+    <div class="panel">
+      <h2>🏁 Kết thúc trận!</h2>
+      <div class="my-place" id="endPlace"></div>
+      <div class="end-stats" id="endStats"></div>
+      <div class="podium" id="endPodium"></div>
+      <div class="awards" id="endAwards"></div>
+      <p class="sub pulse">Chờ người dẫn trò mở ván mới…</p>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <div id="conn" class="hidden">📡 Đang kết nối lại…</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/player.js"></script>
+</body>
+</html>

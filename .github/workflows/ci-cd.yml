@@ -1,0 +1,84 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Deploy kể cả khi đang có trận (sẽ cắt ngang trận đang chơi!)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: philo-arena-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Kiểm tra
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+
+  deploy:
+    name: Deploy lên VPS
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      APP_DIR: philo-arena
+      FORCE: ${{ inputs.force && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiểm tra secrets
+        id: check
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$VPS_SSH_KEY" ]; then
+            echo "::warning::Chưa cấu hình secrets VPS_HOST / VPS_USER / VPS_SSH_KEY — bỏ qua deploy."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cấu hình SSH
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "SSH_CMD=ssh -i $HOME/.ssh/deploy_key -o ConnectTimeout=20 -o ServerAliveInterval=15" >> "$GITHUB_ENV"
+
+      - name: Đồng bộ code lên VPS
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          echo "$(git rev-parse --short HEAD) $(date -u +%Y-%m-%dT%H:%M:%SZ)" > .deploy-version
+          $SSH_CMD "$VPS_USER@$VPS_HOST" 'command -v rsync >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq rsync)'
+          rsync -az --delete \
+            --exclude '.git/' --exclude 'node_modules/' --exclude '.env' \
+            -e "$SSH_CMD" ./ "$VPS_USER@$VPS_HOST:$APP_DIR/"
+
+      - name: Cài thư viện & khởi động lại server
+        if: steps.check.outputs.skip != 'true'
+        run: $SSH_CMD "$VPS_USER@$VPS_HOST" "FORCE=$FORCE bash $APP_DIR/deploy/remote-deploy.sh"
+
+      - name: Kiểm tra từ Internet
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          if ! curl -fsS --max-time 10 --retry 5 --retry-delay 3 --retry-all-errors "http://$VPS_HOST:3000/health"; then
+            echo "::warning::Server chạy trên VPS nhưng không truy cập được từ Internet — kiểm tra đã mở cổng 3000 trong Security List của Oracle Cloud chưa."
+            exit 1
+          fi

@@ -1,0 +1,104 @@
+[
+  {
+    "q": "Theo định nghĩa của V.I. Lênin, vật chất là…",
+    "options": [
+      "Thực tại khách quan, tồn tại không lệ thuộc vào cảm giác",
+      "Những gì con người nhìn thấy, sờ thấy được",
+      "Nguyên tử — hạt nhỏ nhất cấu tạo nên thế giới",
+      "Sự phức hợp của các cảm giác"
+    ],
+    "answer": "A",
+    "explain": "Vật chất là phạm trù triết học chỉ thực tại khách quan, được cảm giác chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác."
+  },
+  {
+    "q": "Vấn đề cơ bản của triết học là mối quan hệ giữa…",
+    "options": ["Tư duy và tồn tại (ý thức và vật chất)", "Con người và tự nhiên", "Cá nhân và xã hội", "Lý luận và thực tiễn"],
+    "answer": "A"
+  },
+  {
+    "q": "Hai trường phái lớn trong lịch sử triết học là…",
+    "options": ["Duy vật và duy tâm", "Biện chứng và siêu hình", "Khả tri và bất khả tri", "Nhất nguyên và nhị nguyên"],
+    "answer": "A",
+    "explain": "Cách giải quyết mặt thứ nhất của vấn đề cơ bản chia các nhà triết học thành chủ nghĩa duy vật và chủ nghĩa duy tâm."
+  },
+  {
+    "q": "Phép biện chứng duy vật có mấy nguyên lý cơ bản?",
+    "options": ["2", "3", "4", "6"],
+    "answer": "A",
+    "shuffle": false,
+    "explain": "Nguyên lý về mối liên hệ phổ biến và nguyên lý về sự phát triển."
+  },
+  {
+    "q": "Quy luật nào chỉ ra NGUỒN GỐC, ĐỘNG LỰC của sự phát triển?",
+    "options": [
+      "Thống nhất và đấu tranh giữa các mặt đối lập",
+      "Chuyển hóa từ lượng thành chất và ngược lại",
+      "Phủ định của phủ định",
+      "Quan hệ sản xuất phù hợp với lực lượng sản xuất"
+    ],
+    "answer": "A"
+  },
+  {
+    "q": "Quy luật lượng – chất chỉ ra … của sự phát triển.",
+    "options": ["Cách thức", "Nguồn gốc", "Khuynh hướng", "Động lực"],
+    "answer": "A"
+  },
+  {
+    "q": "Quy luật phủ định của phủ định chỉ ra … của sự phát triển.",
+    "options": ["Khuynh hướng", "Cách thức", "Nguồn gốc", "Điều kiện"],
+    "answer": "A",
+    "explain": "Phát triển theo đường xoáy ốc: kế thừa, lặp lại ở trình độ cao hơn."
+  },
+  {
+    "q": "Theo chủ nghĩa duy vật biện chứng, ý thức là…",
+    "options": [
+      "Sự phản ánh năng động, sáng tạo thế giới khách quan vào bộ óc người",
+      "Một thực thể tinh thần tồn tại độc lập với vật chất",
+      "Sản phẩm do bộ óc tiết ra như gan tiết ra mật",
+      "Sự hồi tưởng của linh hồn bất tử"
+    ],
+    "answer": "A"
+  },
+  {
+    "q": "Nguồn gốc xã hội trực tiếp và quan trọng nhất của ý thức là…",
+    "options": ["Lao động và ngôn ngữ", "Bộ óc người", "Thế giới khách quan", "Sự phản ánh"],
+    "answer": "A",
+    "explain": "Bộ óc người và thế giới khách quan tác động lên nó là nguồn gốc tự nhiên; lao động và ngôn ngữ là nguồn gốc xã hội."
+  },
+  {
+    "q": "Phương thức tồn tại của vật chất là…",
+    "options": ["Vận động", "Không gian", "Thời gian", "Ý thức"],
+    "answer": "A"
+  },
+  {
+    "q": "Hình thức tồn tại của vật chất là…",
+    "options": ["Không gian và thời gian", "Vận động và đứng im", "Cảm giác và tri giác", "Lượng và chất"],
+    "answer": "A"
+  },
+  {
+    "q": "Tiêu chuẩn của chân lý là…",
+    "options": ["Thực tiễn", "Ý kiến số đông", "Lời của các nhà khoa học", "Sự rõ ràng, hiển nhiên"],
+    "answer": "A"
+  },
+  {
+    "q": "\"Điểm nút\" là gì?",
+    "options": [
+      "Thời điểm lượng thay đổi đủ để làm thay đổi về chất",
+      "Khoảng giới hạn mà lượng đổi chưa làm chất đổi",
+      "Sự chuyển hóa về chất của sự vật",
+      "Mâu thuẫn giữa hai mặt đối lập"
+    ],
+    "answer": "A",
+    "explain": "Khoảng giới hạn lượng đổi mà chất chưa đổi gọi là \"độ\"; sự chuyển hóa về chất gọi là \"bước nhảy\"."
+  },
+  {
+    "q": "Ai là những người sáng lập chủ nghĩa duy vật biện chứng?",
+    "options": ["C. Mác và Ph. Ăngghen", "Hêghen và Phoiơbắc", "Lênin và Hồ Chí Minh", "Platôn và Arixtốt"],
+    "answer": "A"
+  },
+  {
+    "q": "Nguyên lý về mối liên hệ phổ biến là cơ sở của quan điểm nào?",
+    "options": ["Quan điểm toàn diện", "Quan điểm phát triển", "Quan điểm lịch sử – cụ thể", "Quan điểm thực tiễn"],
+    "answer": "A"
+  }
+]

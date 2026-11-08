@@ -1,0 +1,22 @@
+{
+  "name": "philo-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Đấu Trường Triết Học — game đấu trường realtime: trả lời câu hỏi triết học để kiếm dài ra, hạ gục đối thủ, sống sót trong vòng bo.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "bots": "node scripts/bots.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  }
+}

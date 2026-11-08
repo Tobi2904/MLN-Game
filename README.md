@@ -1,0 +1,119 @@
+# ⚔️ Đấu Trường Triết Học
+
+Game đấu trường realtime chơi bằng điện thoại: **quét QR → nhập tên → vào trận**.
+Chạm quả cầu **?** để trả lời câu hỏi triết học — đúng thì lên cấp, **kiếm dài ra** → chém đối thủ → sống sót trong **vòng bo** thu nhỏ dần. Người trụ lại cuối cùng (hoặc nhiều XP nhất khi hết giờ) là nhà vô địch.
+
+- Server: Node.js + Socket.IO (server quyết định mọi thứ, chống gian lận)
+- Client: HTML5 Canvas, không cần cài app
+- Đã test tải: 45 người chơi giả lập → mỗi tick server ~1,4ms / 50ms, RAM ~56MB
+
+## Luật chơi
+
+| | |
+|---|---|
+| 🕹️ Di chuyển | Đặt ngón tay ở bất kỳ đâu trên màn hình rồi kéo (máy tính: WASD / phím mũi tên) |
+| ⚔️ Chém | Nút đỏ góc phải (máy tính: Space). Hồi chiêu 0,7 giây |
+| ❓ Câu hỏi | Chạm quả cầu vàng → 12 giây trả lời. Lúc đang trả lời **được khiên bảo vệ** nhưng đứng yên |
+| ✅ Đúng | +40 XP, đúng liên tiếp thưởng thêm (tối đa +30). Lên cấp → kiếm dài hơn, người to hơn |
+| ❌ Sai | Không mất gì, nhưng 3 giây không nhặt được câu hỏi + hiện đáp án đúng & giải thích |
+| 🗡️ Hạ gục | Hút 40% XP của đối thủ (tối thiểu 40) |
+| 💫 Hồi sinh | Chỉ trong **20% đầu trận** (3 phút đầu của trận 15 phút), giữ lại 50% XP |
+| ⭕ Vòng bo | Đứng yên 3 phút → thu nhỏ 3 đợt. Ở ngoài bo bị mất máu, càng về cuối mất càng nhanh |
+
+## 1. Chạy thử trên máy tính
+
+```bash
+cd philo-arena
+npm install
+npm start
+```
+
+- Máy chiếu: <http://localhost:3000/host?key=triethoc>
+- Người chơi: <http://localhost:3000>
+- Muốn dùng điện thoại thật cùng Wi-Fi: mở màn hình host bằng **IP LAN** mà server in ra (ví dụ `http://192.168.1.5:3000/host?key=triethoc`), khi đó mã QR sẽ trỏ đúng địa chỉ cho điện thoại.
+
+## 2. Thay bộ câu hỏi
+
+Sửa file `data/questions.json`:
+
+```json
+[
+  {
+    "q": "Nội dung câu hỏi (ngắn gọn, vì đọc trên điện thoại)",
+    "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+    "answer": "A",
+    "explain": "(không bắt buộc) Giải thích ngắn, hiện sau khi trả lời"
+  }
+]
+```
+
+- `answer`: chữ cái của đáp án đúng **theo thứ tự trong file** (A/B/C/D). Khi chơi, thứ tự đáp án được **xáo trộn ngẫu nhiên**.
+- Câu có đáp án kiểu "Cả A và B" → thêm `"shuffle": false` để không bị xáo.
+- 2–4 đáp án mỗi câu. Nên có **≥ 30 câu** để ít bị lặp.
+- Sửa xong bấm **"↻ Tải lại câu hỏi"** trên màn hình host (không cần khởi động lại server). Nếu file có lỗi, màn hình host sẽ báo câu nào sai.
+
+## 3. Deploy lên VPS Ubuntu
+
+**Bước 1 — Đưa code lên VPS** (chạy trên máy Windows, trong thư mục `D:\STUDY\MLN`):
+
+```powershell
+tar -czf philo-arena.tgz --exclude=node_modules --exclude=.env philo-arena
+scp philo-arena.tgz root@IP_VPS:~/
+```
+
+**Bước 2 — Cài & chạy** (SSH vào VPS):
+
+```bash
+tar -xzf philo-arena.tgz && cd philo-arena
+bash deploy/setup.sh
+```
+
+Script sẽ tự cài Node.js 20 + PM2, tạo file `.env` (mã host ngẫu nhiên, link QR theo IP của VPS), mở cổng trên `ufw`, chạy server nền và tự bật lại khi VPS khởi động lại. Cuối cùng nó in ra link người chơi & link máy chiếu.
+
+**Bước 3 — Mở cổng 3000** trong trang quản lý VPS (Firewall / Security Group) nếu nhà cung cấp có tường lửa riêng.
+
+**Cập nhật code về sau:** upload lại file `.tgz`, giải nén đè, chạy lại `bash deploy/setup.sh` (file `.env` được giữ nguyên).
+
+Lệnh hữu ích: `pm2 logs philo-arena` (xem log) · `pm2 restart philo-arena` · `pm2 status`
+
+### (Tuỳ chọn) Tên miền + HTTPS
+Nếu có tên miền trỏ về VPS, cài [Caddy](https://caddyserver.com/docs/install) rồi dùng file `/etc/caddy/Caddyfile`:
+```
+game.tenmien.com {
+    reverse_proxy localhost:3000
+}
+```
+Sau đó đặt `PUBLIC_URL=https://game.tenmien.com` trong `.env` và `pm2 restart philo-arena`. HTTPS giúp điện thoại giữ màn hình sáng khi chơi.
+
+## 4. Test tải bằng bot (nên làm trước buổi thuyết trình)
+
+```bash
+# 45 bot vào phòng chờ (để xem màn hình host đông người)
+npm run bots -- http://IP_VPS:3000 45
+# 45 bot + tự bắt đầu trận 3 phút
+npm run bots -- http://IP_VPS:3000 45 --start=MA_HOST --minutes=3
+```
+
+Script in ra số snapshot mỗi giây mỗi bot (mục tiêu ~20) và thời gian tick của server. Bot trả lời ngẫu nhiên và chém lung tung, nên nếu bot chạy mượt thì 40 người thật sẽ thoải mái. Bấm `Ctrl+C` để dừng bot.
+
+## 5. Checklist ngày thuyết trình
+
+- [ ] Trước 1 ngày: tổng duyệt với 5–10 điện thoại thật, chơi trọn 1 trận ngắn (3 phút).
+- [ ] Trước 15 phút: mở `…/host?key=…` trên laptop nối máy chiếu, bấm **F** để toàn màn hình.
+- [ ] Kiểm tra dòng "📚 Đã nạp N câu hỏi" ở màn hình host.
+- [ ] Nếu Wi-Fi trường yếu, nhắc mọi người **dùng 4G**.
+- [ ] Đợi số người chơi đủ rồi chọn **15 phút** → **Bắt đầu**. Người vào muộn vẫn kịp trong 3 phút đầu (QR nhỏ vẫn hiện ở góc).
+- [ ] Hết trận: màn hình hiện bục vinh danh + 3 danh hiệu (Chiến binh, Nhà hiền triết, Chính xác nhất). Bấm **Mở ván mới** nếu muốn chơi lại.
+
+## 6. Tinh chỉnh
+
+Mọi con số cân bằng game nằm trong `server/config.js` (có chú thích): tốc độ, độ dài kiếm theo cấp, XP mỗi câu, thời gian trả lời, lịch thu bo, sát thương bo, thời gian được hồi sinh… Sửa xong chạy `pm2 restart philo-arena`.
+
+## Xử lý sự cố
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Điện thoại quét QR không vào được | Kiểm tra cổng 3000 đã mở ở Firewall của VPS; thử mở link trên 4G |
+| QR trỏ sai địa chỉ | Sửa `PUBLIC_URL` trong `.env` rồi `pm2 restart philo-arena` |
+| Ai đó bị văng ra | Mở lại trang là tự vào lại đúng nhân vật cũ (nhận diện theo trình duyệt) |
+| Quên mã host | Xem trong file `.env` trên VPS (`cat .env`) |

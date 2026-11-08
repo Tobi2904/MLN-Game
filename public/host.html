@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Máy chiếu · Đấu Trường Triết Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="host">
+
+  <!-- ===== Nhập mã host ===== -->
+  <section id="hKey" class="screen hidden">
+    <div class="panel small">
+      <div class="logo small">🔐</div>
+      <h2>Màn hình người dẫn trò</h2>
+      <form id="keyForm" autocomplete="off">
+        <input id="keyInput" type="password" placeholder="Mã host (HOST_KEY)" required>
+        <button class="btn primary" type="submit">Vào</button>
+      </form>
+      <div class="err" id="keyErr"></div>
+    </div>
+  </section>
+
+  <!-- ===== Phòng chờ ===== -->
+  <section id="hLobby" class="hidden">
+    <div class="hl-left">
+      <h1 class="title">Đấu Trường<br><span>Triết Học</span></h1>
+      <p class="sub">Quét mã QR bằng điện thoại để tham gia</p>
+      <div class="qr-wrap"><img class="qr" src="/qr.svg" alt="Mã QR tham gia"></div>
+      <div class="join-url" id="joinUrl"></div>
+    </div>
+    <div class="hl-right">
+      <div class="h-count"><b id="hCount">0</b><span>người chơi</span></div>
+      <div class="chips" id="hChips"></div>
+      <div class="controls card">
+        <label>Thời lượng
+          <select id="durSel">
+            <option value="3">3 phút (thử)</option>
+            <option value="5">5 phút</option>
+            <option value="10">10 phút</option>
+            <option value="15" selected>15 phút</option>
+          </select>
+        </label>
+        <button class="btn primary big" id="startBtn">▶ Bắt đầu</button>
+        <button class="btn ghost" id="reloadBtn">↻ Tải lại câu hỏi</button>
+        <div class="qstatus" id="qStatus"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Trong trận ===== -->
+  <section id="hGame" class="hidden">
+    <div class="h-canvas-wrap"><canvas id="hCanvas"></canvas></div>
+    <aside class="sidebar">
+      <div class="h-timer" id="hTimer">0:00</div>
+      <div class="h-zone" id="hZone"></div>
+      <div class="h-phase" id="hPhase"></div>
+      <div class="h-alive">👤 <b id="hAlive">0</b> / <span id="hTotal">0</span> còn trụ lại</div>
+      <div class="late-qr" id="lateQr">
+        <img src="/qr.svg" alt="QR">
+        <div>Vào muộn vẫn kịp!<br>Còn <b id="lateLeft">0:00</b></div>
+      </div>
+      <h3>🏆 Bảng xếp hạng</h3>
+      <ol id="hLb" class="h-lb"></ol>
+      <h3>📣 Diễn biến</h3>
+      <div id="hFeed" class="h-feed"></div>
+      <div class="host-actions">
+        <button id="endBtn" class="btn danger small">⏹ Kết thúc ngay</button>
+      </div>
+      <div class="h-stats" id="hStats"></div>
+    </aside>
+  </section>
+
+  <!-- ===== Kết quả ===== -->
+  <section id="hEnd" class="hidden">
+    <h1 class="title">🏆 <span>Kết quả trận đấu</span></h1>
+    <div class="podium big" id="hPodium"></div>
+    <div class="awards big" id="hAwards"></div>
+    <ol class="h-rest" id="hRest"></ol>
+    <button class="btn primary big" id="resetBtn">↺ Mở ván mới</button>
+  </section>
+
+  <div id="conn" class="hidden">📡 Mất kết nối máy chủ, đang thử lại…</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>
