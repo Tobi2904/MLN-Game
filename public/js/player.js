@@ -195,6 +195,7 @@
   }
 
   socket.on('connect', () => {
+    S.checkVersion();
     $('conn').classList.add('hidden');
     $('joinErr').textContent = '';
     if (G.wantJoin) doJoin();

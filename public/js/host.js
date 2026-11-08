@@ -111,7 +111,7 @@
       store.set('pa_hostkey', '');
       showKeyForm(msg);
     });
-    s.on('connect', () => $('conn').classList.add('hidden'));
+    s.on('connect', () => { S.checkVersion(); $('conn').classList.add('hidden'); });
     s.on('disconnect', (reason) => {
       if (reason !== 'io server disconnect') $('conn').classList.remove('hidden');
     });

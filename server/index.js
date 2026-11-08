@@ -64,7 +64,23 @@ app.get('/qr.svg', async (req, res) => {
 });
 app.get('/info', (req, res) => res.json({ joinUrl: joinUrl(req) }));
 app.get('/health', (req, res) => res.json({ ok: true, state: game.state, players: game.players.size, version: VERSION }));
-app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
+// Trang HTML gắn số phiên bản vào JS/CSS để điện thoại không giữ bản cũ sau mỗi lần deploy
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+const pageCache = new Map();
+function versionedPage(file) {
+  if (!pageCache.has(file) || VERSION === 'dev') {
+    const v = encodeURIComponent(VERSION);
+    const html = fs.readFileSync(path.join(PUBLIC_DIR, file), 'utf8')
+      .replace('<html lang="vi">', `<html lang="vi" data-v="${VERSION.replace(/"/g, '')}">`)
+      .replace(/(src|href)="(\/(?:js|css)\/[^"?]+)"/g, `$1="$2?v=${v}"`);
+    pageCache.set(file, html);
+  }
+  return pageCache.get(file);
+}
+const sendPage = (file) => (req, res) => res.set('Cache-Control', 'no-cache').type('html').send(versionedPage(file));
+app.get(['/', '/index.html'], sendPage('index.html'));
+app.get(['/host', '/host.html'], sendPage('host.html'));
+app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 
 const reply = (ack, v) => {
   if (typeof ack === 'function') ack(v);

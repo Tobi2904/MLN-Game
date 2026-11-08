@@ -21,6 +21,24 @@
   S.FONT = '"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   S.DISPLAY = '"Dela Gothic One", "Be Vietnam Pro", system-ui, sans-serif';
   S.setConfig = (cfg) => { S.cfg = cfg; };
+
+  // Máy chủ vừa deploy bản mới (socket kết nối lại) -> tải lại trang để lấy JS/CSS mới.
+  // Chỉ thử một lần cho mỗi phiên bản để không bao giờ lặp tải lại.
+  S.checkVersion = () => {
+    const mine = document.documentElement.dataset.v;
+    if (!mine) return;
+    fetch('/health', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((h) => {
+        if (!h.version || h.version === mine) return;
+        let tried = null;
+        try { tried = sessionStorage.getItem('pa_reload_v'); } catch (e) { /* bỏ qua */ }
+        if (tried === h.version) return;
+        try { sessionStorage.setItem('pa_reload_v', h.version); } catch (e) { return; }
+        location.reload();
+      })
+      .catch(() => {});
+  };
   S.clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   S.lerp = (a, b, t) => a + (b - a) * t;
   S.angDiff = (a, b) => {
