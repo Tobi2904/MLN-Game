@@ -1,104 +1,1112 @@
 [
   {
-    "q": "Theo định nghĩa của V.I. Lênin, vật chất là…",
+    "q": "Cách mạng công nghiệp lần thứ tư được hình thành trên cơ sở của cuộc cách mạng nào?",
     "options": [
-      "Thực tại khách quan, tồn tại không lệ thuộc vào cảm giác",
-      "Những gì con người nhìn thấy, sờ thấy được",
-      "Nguyên tử — hạt nhỏ nhất cấu tạo nên thế giới",
-      "Sự phức hợp của các cảm giác"
+      "Cách mạng cơ khí",
+      "Cách mạng số",
+      "Cách mạng năng lượng",
+      "Cách mạng sinh học"
+    ],
+    "answer": "B",
+    "explain": "Theo giáo trình, Cách mạng công nghiệp lần thứ tư được hình thành trên cơ sở của cuộc cách mạng số, gắn với sự phát triển và phổ biến của internet kết nối vạn vật (IoT)."
+  },
+  {
+    "q": "Đâu là biểu hiện đặc trưng của cuộc Cách mạng công nghiệp lần thứ tư?",
+    "options": [
+      "Sự xuất hiện của động cơ hơi nước và cơ khí hóa",
+      "Sản xuất dây chuyền hàng loạt bằng điện năng",
+      "Sự xuất hiện các công nghệ đột phá như trí tuệ nhân tạo (AI), big data, in 3D",
+      "Tự động hóa sản xuất bằng công nghệ thông tin và máy tính"
+    ],
+    "answer": "C",
+    "explain": "CMCN lần thứ tư có biểu hiện đặc trưng là sự xuất hiện các công nghệ mới có tính đột phá về chất như trí tuệ nhân tạo, big data, in 3D..."
+  },
+  {
+    "q": "Nội dung cốt lõi của mỗi cuộc cách mạng công nghiệp khi xuất hiện là gì?",
+    "options": [
+      "Thay đổi bộ máy quản lý nhà nước",
+      "Sự phát triển nhảy vọt về tư liệu lao động",
+      "Mở rộng thị trường tiêu thụ toàn cầu",
+      "Xóa bỏ hoàn toàn sự bóc lột sức lao động"
+    ],
+    "answer": "B",
+    "explain": "Mỗi cuộc cách mạng công nghiệp xuất hiện đều có nội dung cốt lõi là sự phát triển nhảy vọt về tư liệu lao động, từ đó thúc đẩy sự phát triển của văn minh nhân loại."
+  },
+  {
+    "q": "Đứt gãy công nghệ (thông qua CMCN 4.0) làm mất đi lợi thế sản xuất truyền thống nào của các nước đang phát triển?",
+    "options": [
+      "Vốn đầu tư nước ngoài dồi dào",
+      "Cơ sở hạ tầng công nghệ thông tin hiện đại",
+      "Trình độ quản trị doanh nghiệp tiên tiến",
+      "Nhân công rẻ, dồi dào và sở hữu nhiều tài nguyên"
+    ],
+    "answer": "D",
+    "explain": "Những đột phá của CMCN lần thứ tư sẽ làm mất đi lợi thế sản xuất truyền thống của các nước đang phát triển như nhân công rẻ, dồi dào hay sở hữu nhiều tài nguyên."
+  },
+  {
+    "q": "Hệ quả tiêu cực lớn nhất của Cách mạng công nghiệp đối với người lao động là gì?",
+    "options": [
+      "Suy giảm sức khỏe do làm việc trong môi trường độc hại",
+      "Gia tăng nạn thất nghiệp và phân hóa thu nhập gay gắt",
+      "Thiếu thốn các sản phẩm tiêu dùng thiết yếu",
+      "Không được sử dụng internet và thiết bị thông minh"
+    ],
+    "answer": "B",
+    "explain": "Máy móc thay thế lao động thủ công làm gia tăng nạn thất nghiệp. Trí thông minh nhân tạo thay thế con người dẫn đến nạn thất nghiệp và phân hóa thu nhập gay gắt hơn, gia tăng bất bình đẳng."
+  },
+  {
+    "q": "Theo dự báo của C. Mác, sự phát triển của đại công nghiệp làm cho việc tạo ra của cải phụ thuộc chủ yếu vào yếu tố nào?",
+    "options": [
+      "Thời gian lao động kéo dài",
+      "Số lượng lao động thủ công",
+      "Trình độ chung của khoa học và tiến bộ kỹ thuật",
+      "Khối lượng tài nguyên khoáng sản khai thác được"
+    ],
+    "answer": "C",
+    "explain": "C. Mác dự báo của cải thực tế trở nên ít phụ thuộc vào thời gian và số lượng lao động hơn, mà đúng ra chúng phụ thuộc vào trình độ chung của khoa học, tiến bộ kỹ thuật và việc ứng dụng khoa học vào sản xuất."
+  },
+  {
+    "q": "Cách mạng công nghiệp lần thứ tư xóa bỏ ranh giới giữa các lĩnh vực nào?",
+    "options": [
+      "Nông nghiệp, Công nghiệp và Dịch vụ",
+      "Kỹ thuật số, vật lý và sinh học",
+      "Thế giới thực và thế giới ảo",
+      "Kinh tế, chính trị và văn hóa"
+    ],
+    "answer": "B",
+    "explain": "CMCN lần thứ tư sẽ có sự hợp nhất về công nghệ, từ đó xóa bỏ ranh giới giữa các lĩnh vực kỹ thuật số, vật lý và sinh học."
+  },
+  {
+    "q": "Mô hình \"Chính phủ điện tử\" và \"Đô thị thông minh\" là kết quả tác động của CMCN 4.0 đến phương diện nào?",
+    "options": [
+      "Hoàn thiện quan hệ sản xuất",
+      "Thúc đẩy lực lượng sản xuất",
+      "Đổi mới phương thức quản trị phát triển của Nhà nước",
+      "Mở rộng hội nhập kinh tế quốc tế"
+    ],
+    "answer": "C",
+    "explain": "CMCN 4.0 tác động mạnh đến phương thức quản trị, điều hành của nhà nước, tối ưu hóa hệ thống giám sát và điều hành xã hội theo mô hình \"chính phủ điện tử\", \"đô thị thông minh\"."
+  },
+  {
+    "q": "Doanh nghiệp cần xây dựng chiến lược kinh doanh dựa trên nguồn lực chủ yếu nào để thích ứng với CMCN 4.0?",
+    "options": [
+      "Công nghệ, trí tuệ đổi mới, sáng tạo",
+      "Vốn đầu tư tài chính khổng lồ",
+      "Bất động sản và mặt bằng sản xuất",
+      "Lực lượng lao động phổ thông giá rẻ"
     ],
     "answer": "A",
-    "explain": "Vật chất là phạm trù triết học chỉ thực tại khách quan, được cảm giác chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác."
+    "explain": "Các doanh nghiệp cần phải xây dựng chiến lược kinh doanh xuất phát từ nguồn lực, trong đó, nguồn lực chủ yếu là công nghệ, trí tuệ đổi mới, sáng tạo."
   },
   {
-    "q": "Vấn đề cơ bản của triết học là mối quan hệ giữa…",
-    "options": ["Tư duy và tồn tại (ý thức và vật chất)", "Con người và tự nhiên", "Cá nhân và xã hội", "Lý luận và thực tiễn"],
-    "answer": "A"
-  },
-  {
-    "q": "Hai trường phái lớn trong lịch sử triết học là…",
-    "options": ["Duy vật và duy tâm", "Biện chứng và siêu hình", "Khả tri và bất khả tri", "Nhất nguyên và nhị nguyên"],
-    "answer": "A",
-    "explain": "Cách giải quyết mặt thứ nhất của vấn đề cơ bản chia các nhà triết học thành chủ nghĩa duy vật và chủ nghĩa duy tâm."
-  },
-  {
-    "q": "Phép biện chứng duy vật có mấy nguyên lý cơ bản?",
-    "options": ["2", "3", "4", "6"],
-    "answer": "A",
-    "shuffle": false,
-    "explain": "Nguyên lý về mối liên hệ phổ biến và nguyên lý về sự phát triển."
-  },
-  {
-    "q": "Quy luật nào chỉ ra NGUỒN GỐC, ĐỘNG LỰC của sự phát triển?",
+    "q": "Quá trình công nghiệp hóa của nước Anh (mô hình cổ điển) được bắt đầu từ ngành công nghiệp nào?",
     "options": [
-      "Thống nhất và đấu tranh giữa các mặt đối lập",
-      "Chuyển hóa từ lượng thành chất và ngược lại",
-      "Phủ định của phủ định",
-      "Quan hệ sản xuất phù hợp với lực lượng sản xuất"
+      "Công nghiệp chế tạo máy",
+      "Công nghiệp nặng",
+      "Công nghiệp nhẹ, trực tiếp là công nghiệp dệt",
+      "Công nghiệp khai thác mỏ"
     ],
-    "answer": "A"
+    "answer": "C",
+    "explain": "Công nghiệp hoá ở nước Anh được bắt đầu từ ngành công nghiệp nhẹ, trực tiếp là ngành công nghiệp dệt - ngành đòi hỏi vốn ít, thu lợi nhuận nhanh."
   },
   {
-    "q": "Quy luật lượng – chất chỉ ra … của sự phát triển.",
-    "options": ["Cách thức", "Nguồn gốc", "Khuynh hướng", "Động lực"],
-    "answer": "A"
-  },
-  {
-    "q": "Quy luật phủ định của phủ định chỉ ra … của sự phát triển.",
-    "options": ["Khuynh hướng", "Cách thức", "Nguồn gốc", "Điều kiện"],
-    "answer": "A",
-    "explain": "Phát triển theo đường xoáy ốc: kế thừa, lặp lại ở trình độ cao hơn."
-  },
-  {
-    "q": "Theo chủ nghĩa duy vật biện chứng, ý thức là…",
+    "q": "Mô hình công nghiệp hóa kiểu Liên Xô (từ đầu những năm 1930) ưu tiên phát triển ngành nào?",
     "options": [
-      "Sự phản ánh năng động, sáng tạo thế giới khách quan vào bộ óc người",
-      "Một thực thể tinh thần tồn tại độc lập với vật chất",
-      "Sản phẩm do bộ óc tiết ra như gan tiết ra mật",
-      "Sự hồi tưởng của linh hồn bất tử"
-    ],
-    "answer": "A"
-  },
-  {
-    "q": "Nguồn gốc xã hội trực tiếp và quan trọng nhất của ý thức là…",
-    "options": ["Lao động và ngôn ngữ", "Bộ óc người", "Thế giới khách quan", "Sự phản ánh"],
-    "answer": "A",
-    "explain": "Bộ óc người và thế giới khách quan tác động lên nó là nguồn gốc tự nhiên; lao động và ngôn ngữ là nguồn gốc xã hội."
-  },
-  {
-    "q": "Phương thức tồn tại của vật chất là…",
-    "options": ["Vận động", "Không gian", "Thời gian", "Ý thức"],
-    "answer": "A"
-  },
-  {
-    "q": "Hình thức tồn tại của vật chất là…",
-    "options": ["Không gian và thời gian", "Vận động và đứng im", "Cảm giác và tri giác", "Lượng và chất"],
-    "answer": "A"
-  },
-  {
-    "q": "Tiêu chuẩn của chân lý là…",
-    "options": ["Thực tiễn", "Ý kiến số đông", "Lời của các nhà khoa học", "Sự rõ ràng, hiển nhiên"],
-    "answer": "A"
-  },
-  {
-    "q": "\"Điểm nút\" là gì?",
-    "options": [
-      "Thời điểm lượng thay đổi đủ để làm thay đổi về chất",
-      "Khoảng giới hạn mà lượng đổi chưa làm chất đổi",
-      "Sự chuyển hóa về chất của sự vật",
-      "Mâu thuẫn giữa hai mặt đối lập"
+      "Công nghiệp nặng",
+      "Nông nghiệp",
+      "Dịch vụ và du lịch",
+      "Hàng tiêu dùng và xuất khẩu"
     ],
     "answer": "A",
-    "explain": "Khoảng giới hạn lượng đổi mà chất chưa đổi gọi là \"độ\"; sự chuyển hóa về chất gọi là \"bước nhảy\"."
+    "explain": "Con đường công nghiệp hoá theo mô hình của Liên Xô thường là ưu tiên phát triển công nghiệp nặng (trực tiếp là cơ khí, chế tạo máy) thông qua cơ chế kế hoạch hóa tập trung."
   },
   {
-    "q": "Ai là những người sáng lập chủ nghĩa duy vật biện chứng?",
-    "options": ["C. Mác và Ph. Ăngghen", "Hêghen và Phoiơbắc", "Lênin và Hồ Chí Minh", "Platôn và Arixtốt"],
-    "answer": "A"
+    "q": "Nhật Bản và các nước công nghiệp mới (NICs) đã thực hiện chiến lược công nghiệp hóa nào?",
+    "options": [
+      "Kéo dài thời gian công nghiệp hóa lên 100 năm",
+      "Ưu tiên phát triển công nghiệp nặng và cơ khí",
+      "Đóng cửa nền kinh tế, tự cung tự cấp",
+      "Công nghiệp hóa rút ngắn, đẩy mạnh xuất khẩu, phát triển sản xuất thay thế nhập khẩu"
+    ],
+    "answer": "D",
+    "explain": "Chiến lược của Nhật Bản và NICs là chiến lược công nghiệp hoá rút ngắn, đẩy mạnh xuất khẩu, phát triển sản xuất trong nước thay thế hàng nhập khẩu bằng cách tận dụng lợi thế công nghệ từ nước đi trước."
   },
   {
-    "q": "Nguyên lý về mối liên hệ phổ biến là cơ sở của quan điểm nào?",
-    "options": ["Quan điểm toàn diện", "Quan điểm phát triển", "Quan điểm lịch sử – cụ thể", "Quan điểm thực tiễn"],
-    "answer": "A"
+    "q": "Định nghĩa Nền kinh tế tri thức được Tổ chức Hợp tác và Phát triển kinh tế (OECD) đưa ra vào năm nào?",
+    "options": [
+      "1985",
+      "1995",
+      "2005",
+      "2015"
+    ],
+    "answer": "B",
+    "explain": "Năm 1995, Tổ chức Hợp tác và Phát triển kinh tế (OECD) đưa ra định nghĩa Nền kinh tế tri thức.",
+    "shuffle": false
+  },
+  {
+    "q": "Trong nền kinh tế tri thức, yếu tố nào giữ vai trò quyết định nhất đối với sự phát triển kinh tế và tạo ra của cải?",
+    "options": [
+      "Hao phí lao động cơ bắp",
+      "Tài nguyên thiên nhiên",
+      "Sự sản sinh, phổ cập và sử dụng tri thức",
+      "Nguồn vốn FDI"
+    ],
+    "answer": "C",
+    "explain": "Theo OECD (1995), nền kinh tế tri thức là nền kinh tế trong đó sự sản sinh ra, phổ cập và sử dụng tri thức giữ vai trò quyết định nhất đối với sự phát triển kinh tế."
+  },
+  {
+    "q": "Đặc điểm cơ cấu lao động trong nền kinh tế tri thức là gì?",
+    "options": [
+      "Hàm lượng lao động cơ bắp tăng vô cùng lớn",
+      "Hàm lượng lao động cơ bắp giảm đi vô cùng nhiều, lao động trí óc tăng lên",
+      "Xóa bỏ hoàn toàn lao động chân tay",
+      "Chỉ sử dụng robot, không sử dụng sức người"
+    ],
+    "answer": "B",
+    "explain": "Trong nền kinh tế tri thức, hàm lượng lao động cơ bắp, hao phí lao động cơ bắp giảm đi vô cùng nhiều trong khi hàm lượng tri thức, hao phí lao động trí óc tăng lên vô cùng lớn."
+  },
+  {
+    "q": "Tài nguyên quan trọng nhất của nền kinh tế tri thức là gì?",
+    "options": [
+      "Dầu mỏ và khí đốt",
+      "Nguồn nhân lực giá rẻ",
+      "Thông tin",
+      "Vốn đầu tư công"
+    ],
+    "answer": "C",
+    "explain": "Trong nền kinh tế tri thức, công nghệ thông tin được ứng dụng rộng rãi. Thông tin trở thành tài nguyên quan trọng nhất của nền kinh tế."
+  },
+  {
+    "q": "Để phát triển lực lượng sản xuất và có nền kinh tế độc lập tự chủ, quá trình CNH-HĐH đòi hỏi phải ưu tiên xây dựng ngành nào?",
+    "options": [
+      "Công nghiệp hàng tiêu dùng",
+      "Công nghiệp chế biến thực phẩm",
+      "Công nghiệp sản xuất tư liệu sản xuất (sản xuất máy cái)",
+      "Công nghiệp may mặc"
+    ],
+    "answer": "C",
+    "explain": "Để xây dựng nền kinh tế độc lập tự chủ, V.I. Lênin rút ra quy luật cần phải ưu tiên phát triển sản xuất tư liệu sản xuất (ngành chế tạo ra tư liệu sản xuất/máy cái)."
+  },
+  {
+    "q": "Chuyển dịch cơ cấu ngành kinh tế theo hướng hiện đại, hiệu quả là quá trình nào?",
+    "options": [
+      "Tăng tỷ trọng công nghiệp và dịch vụ, giảm tỷ trọng nông nghiệp trong GDP",
+      "Tăng tỷ trọng nông nghiệp, giảm tỷ trọng công nghiệp trong GDP",
+      "Cân bằng tuyệt đối 33% cho mỗi ngành Công nghiệp, Nông nghiệp, Dịch vụ",
+      "Xóa bỏ hoàn toàn ngành nông nghiệp"
+    ],
+    "answer": "A",
+    "explain": "Chuyển dịch cơ cấu ngành kinh tế theo hướng hiện đại chính là quá trình tăng tỷ trọng của ngành công nghiệp và dịch vụ, giảm tỷ trọng của ngành nông nghiệp trong GDP."
+  },
+  {
+    "q": "Đâu KHÔNG PHẢI là một đặc điểm của CNH, HĐH ở Việt Nam?",
+    "options": [
+      "Gắn với phát triển kinh tế tri thức",
+      "Thực hiện trong điều kiện kinh tế thị trường định hướng XHCN",
+      "Ưu tiên tuyệt đối cho công nghiệp nặng và loại bỏ kinh tế tư nhân",
+      "Trong bối cảnh toàn cầu hóa và tích cực hội nhập kinh tế quốc tế"
+    ],
+    "answer": "C",
+    "explain": "CNH, HĐH ở VN có các đặc điểm: định hướng XHCN, gắn với kinh tế tri thức, trong điều kiện kinh tế thị trường định hướng XHCN, và trong bối cảnh toàn cầu hóa hội nhập. Việc loại bỏ kinh tế tư nhân không phải là đặc điểm của nước ta."
+  },
+  {
+    "q": "Yếu tố nào được coi là khâu đột phá trong việc thích ứng với Cách mạng công nghiệp lần thứ tư ở Việt Nam?",
+    "options": [
+      "Phát triển ngành công nghiệp khai khoáng",
+      "Coi phát triển và ứng dụng công nghệ thông tin là khâu đột phá",
+      "Thu hút lao động phổ thông từ nông thôn ra thành thị",
+      "Kêu gọi vốn ODA không hoàn lại"
+    ],
+    "answer": "B",
+    "explain": "Giáo trình khẳng định: \"Coi phát triển và ứng dụng công nghệ thông tin là khâu đột phá trong Cách mạng công nghiệp lần thứ tư ở Việt Nam.\""
+  },
+  {
+    "q": "Cơ cấu kinh tế hợp lý, hiện đại KHÔNG CẦN đáp ứng yêu cầu nào sau đây?",
+    "options": [
+      "Khai thác, phát huy hiệu quả các nguồn lực trong nước",
+      "Đóng cửa nền kinh tế để bảo vệ hàng hóa nội địa",
+      "Ứng dụng thành tựu khoa học - công nghệ mới, hiện đại",
+      "Phù hợp với xu thế phát triển chung và yêu cầu toàn cầu hóa"
+    ],
+    "answer": "B",
+    "explain": "Cơ cấu kinh tế hợp lý phải phù hợp với xu thế toàn cầu hóa và hội nhập quốc tế, thu hút hiệu quả nguồn lực bên ngoài. Việc đóng cửa bảo hộ không thuộc yêu cầu này."
+  },
+  {
+    "q": "Để thích ứng với CMCN 4.0, Việt Nam cần xây dựng nền kinh tế dựa trên nền tảng nào?",
+    "options": [
+      "Lao động giá rẻ",
+      "Tài nguyên thiên nhiên sẵn có",
+      "Đổi mới sáng tạo",
+      "Vốn vay nước ngoài"
+    ],
+    "answer": "C",
+    "explain": "Nội dung quan trọng để thích ứng với CMCN 4.0 là: \"Hoàn thiện thể chế, xây dựng nền kinh tế dựa trên nền tảng đổi mới sáng tạo.\""
+  },
+  {
+    "q": "Mục tiêu của việc đẩy mạnh CNH, HĐH nông nghiệp, nông thôn là gì?",
+    "options": [
+      "Biến toàn bộ nông dân thành công nhân nhà máy",
+      "Xây dựng nền nông nghiệp xanh, sạch, gắn với xây dựng nông thôn mới",
+      "Xóa bỏ hoàn toàn diện tích đất nông nghiệp để nhường chỗ cho khu công nghiệp",
+      "Giảm năng suất để hạn chế dư thừa nông sản"
+    ],
+    "answer": "B",
+    "explain": "Đẩy mạnh CNH, HĐH nông nghiệp nhằm nâng cao năng suất, xây dựng nền nông nghiệp xanh, sạch, nâng cao đời sống nông dân, gắn với xây dựng nông thôn mới."
+  },
+  {
+    "q": "Việc phát triển và phổ biến công nghệ thông tin trong CMCN 4.0 đặt ra vấn đề cấp bách nào đối với chính phủ, doanh nghiệp và người dân?",
+    "options": [
+      "Thiếu hụt điện năng",
+      "Ô nhiễm môi trường không khí",
+      "An ninh mạng, bảo mật thông tin và dữ liệu",
+      "Chảy máu xám"
+    ],
+    "answer": "C",
+    "explain": "Giáo trình nêu rõ: \"Việc phát triển và phổ biến công nghệ thông tin cũng đặt ra nhiều vấn đề an ninh mạng, về bảo mật thông tin và dữ liệu đối với chính phủ, doanh nghiệp và người dân.\""
+  },
+  {
+    "q": "Theo Báo cáo của Diễn đàn Kinh tế thế giới (2016), lĩnh vực nào chịu tác động mạnh của cuộc CMCN lần thứ tư?",
+    "options": [
+      "Lĩnh vực bán lẻ",
+      "Ngành sản xuất phương tiện vận chuyển",
+      "Lĩnh vực nhà ở, văn phòng",
+      "Tất cả các đáp án trên"
+    ],
+    "answer": "D",
+    "explain": "Báo cáo WEF 2016 chỉ ra các lĩnh vực chịu tác động mạnh gồm: bán lẻ, phương tiện vận chuyển, nhà máy sản xuất, nhà ở, văn phòng, nơi làm việc, các thành phố, nguồn nhân lực...",
+    "shuffle": false
+  },
+  {
+    "q": "Để phát triển nguồn nhân lực chất lượng cao thích ứng với CMCN 4.0, giải pháp cơ bản đối với giáo dục đại học là gì?",
+    "options": [
+      "Chuyển đổi toàn bộ sang đào tạo trực tuyến (online)",
+      "Quy hoạch lại mạng lưới cơ sở giáo dục gắn với quy hoạch phát triển kinh tế - xã hội",
+      "Chỉ đào tạo các ngành liên quan đến IT",
+      "Miễn học phí cho toàn bộ sinh viên"
+    ],
+    "answer": "B",
+    "explain": "Một trong những giải pháp là \"Quy hoạch lại mạng lưới cơ sở giáo dục nghề nghiệp, giáo dục đại học gắn với quy hoạch phát triển kinh tế - xã hội và phát triển nguồn nhân lực.\""
+  },
+  {
+    "q": "Vai trò của các công ty xuyên quốc gia (TNC) trong bối cảnh toàn cầu hóa và CMCN 4.0 là gì?",
+    "options": [
+      "Ngày càng có vai trò quan trọng trong hệ thống kinh tế tư bản chủ nghĩa",
+      "Bị triệt tiêu hoàn toàn bởi các startup",
+      "Chỉ hoạt động trong lĩnh vực nông nghiệp",
+      "Chịu sự quản lý tuyệt đối của một quốc gia duy nhất"
+    ],
+    "answer": "A",
+    "explain": "Thể chế quản lý kinh doanh biến đổi, \"Các công ty xuyên quốc gia (TNC) ngày càng có vai trò quan trọng trong hệ thống kinh tế tư bản chủ nghĩa.\""
+  },
+  {
+    "q": "Theo giáo trình, \"nguyên khí quốc gia\" trong thời đại khoa học - công nghệ mới là gì?",
+    "options": [
+      "Ngân khố quốc gia",
+      "Tài nguyên thiên nhiên",
+      "Hiền tài (người tài)",
+      "Hệ thống vũ khí quân sự"
+    ],
+    "answer": "C",
+    "explain": "Giáo trình nhấn mạnh cần có chính sách trọng dụng nhân tài: \"Coi hiền tài là nguyên khí quốc gia, là điều kiện tiên quyết để phát triển đất nước trong thời đại khoa học - công nghệ mới.\""
+  },
+  {
+    "q": "Cuộc Cách mạng công nghiệp lần thứ ba sử dụng yếu tố nào để tự động hóa sản xuất?",
+    "options": [
+      "Năng lượng hơi nước",
+      "Động cơ điện",
+      "Công nghệ thông tin và máy tính",
+      "Liên kết thế giới thực và ảo"
+    ],
+    "answer": "C",
+    "explain": "Dựa vào Hộp 6.1, CMCN lần thứ ba \"Sử dụng công nghệ thông tin và máy tính, để tự động hóa sản xuất\"."
+  },
+  {
+    "q": "Đâu là giải pháp cho việc nghiên cứu khoa học và đào tạo để thích ứng với CMCN 4.0?",
+    "options": [
+      "Tách biệt hoàn toàn nghiên cứu với doanh nghiệp",
+      "Gắn kết giữa nghiên cứu, đào tạo với doanh nghiệp theo cơ chế hợp tác cùng có lợi",
+      "Chỉ nghiên cứu lý thuyết, không ứng dụng thực tiễn",
+      "Giao toàn bộ việc nghiên cứu cho nước ngoài"
+    ],
+    "answer": "B",
+    "explain": "Giải pháp nhân lực yêu cầu \"Tổ chức nghiên cứu khoa học và đào tạo phải thay đổi... gắn kết giữa nghiên cứu, đào tạo với doanh nghiệp theo cơ chế hợp tác cùng có lợi, đưa nhanh tiến bộ vào sản xuất\"."
+  },
+  {
+    "q": "Phương thức quản trị doanh nghiệp dựa trên áp dụng phần mềm, số hóa quá trình quản trị mang lại lợi ích gì?",
+    "options": [
+      "Tăng số lượng nhân viên văn phòng",
+      "Tiết giảm được chi phí quản lý, điều hành",
+      "Làm chậm lại quá trình sản xuất",
+      "Đẩy giá thành sản phẩm lên cao"
+    ],
+    "answer": "B",
+    "explain": "Phương thức quản trị số hóa \"sẽ tiết giảm được chi phí quản lý, điều hành. Làn sóng công nghệ mới giúp các doanh nghiệp nâng cao năng lực sản xuất, đáp ứng chính xác nhu cầu...\""
+  },
+  {
+    "q": "Đứt gãy công nghệ mang lại cơ hội gì cho các doanh nghiệp nhỏ và vừa (SME)?",
+    "options": [
+      "Thâm nhập thị trường ngách với nhiều sản phẩm, dịch vụ đột phá",
+      "Độc quyền toàn bộ thị trường toàn cầu",
+      "Triệt tiêu hoàn toàn các công ty lớn",
+      "Không phải đóng thuế"
+    ],
+    "answer": "A",
+    "explain": "Xu thế công nghệ mở ra cơ hội cho doanh nghiệp, đặc biệt là SME \"có thể khởi nghiệp sáng tạo, có cơ hội thâm nhập thị trường ngách với nhiều sản phẩm, dịch vụ công nghệ mang tính đột phá.\""
+  },
+  {
+    "q": "Bản chất cốt lõi của công nghiệp hóa, hiện đại hóa ở Việt Nam là nhằm xây dựng hệ thống cơ sở nào?",
+    "options": [
+      "Hệ thống chính trị đa đảng",
+      "Cơ sở vật chất - kỹ thuật cho chủ nghĩa xã hội",
+      "Cơ sở hạ tầng quân sự tối tân",
+      "Chuỗi cửa hàng bán lẻ toàn cầu"
+    ],
+    "answer": "B",
+    "explain": "\"Bất kỳ quốc gia nào đi lên chủ nghĩa xã hội đều phải thực hiện nhiệm vụ hàng đầu là xây dựng cơ sở vật chất - kỹ thuật cho chủ nghĩa xã hội. Cơ sở vật chất kỹ thuật của CNXH phải là nền kinh tế hiện đại...\""
+  },
+  {
+    "q": "Ai là tác giả của nhận định: \"Giai cấp tư sản, trong quá trình thống trị giai cấp chưa đầy một thế kỷ, đã tạo ra những lực lượng sản xuất nhiều hơn và đồ sộ hơn...\"?",
+    "options": [
+      "V.I. Lênin",
+      "Klaus Schwab",
+      "C. Mác và Ph. Ăngghen",
+      "David Ricardo"
+    ],
+    "answer": "C",
+    "explain": "Trích dẫn này thuộc về C. Mác và Ph. Ăngghen trong Tuyên ngôn của Đảng Cộng sản (được trích dẫn ở trang 206 giáo trình)."
+  },
+  {
+    "q": "Làn sóng đổi mới công nghệ tốc độ cao kết hợp với tự do hóa thương mại tạo ra sức ép gì cho các doanh nghiệp?",
+    "options": [
+      "Sức ép cạnh tranh rất lớn",
+      "Sức ép lạm phát",
+      "Sức ép thiếu hụt vốn FDI",
+      "Sức ép gia tăng dân số"
+    ],
+    "answer": "A",
+    "explain": "\"Làn sóng đổi mới công nghệ tốc độ cao song hành với hội nhập và tự do hóa thương mại toàn cầu sẽ tạo sức ép cạnh tranh rất lớn, buộc các doanh nghiệp phải thích ứng...\""
+  },
+  {
+    "q": "Nội dung nào sau đây thuộc việc \"Thực hiện chuyển đổi số nền kinh tế và quản trị xã hội\"?",
+    "options": [
+      "Loại bỏ hoàn toàn ngành công nghiệp vật liệu",
+      "Thực hiện số hóa quản trị quốc gia và địa phương",
+      "Dừng phát triển các khu công nghiệp, khu công nghệ cao",
+      "Chỉ chuyển đổi số trong lĩnh vực nông nghiệp"
+    ],
+    "answer": "B",
+    "explain": "Mục tiêu chuyển đổi số bao gồm phát triển các ngành công nghiệp quan trọng, xây dựng khu công nghệ cao, và \"Thực hiện số hóa quản trị quốc gia và địa phương.\""
+  },
+  {
+    "q": "Trong Hộp 6.2 về tác động của CMCN lần thứ tư, nhận định nào sau đây là đúng?",
+    "options": [
+      "Chỉ tác động đến GDP và lạm phát",
+      "Chỉ tác động đến các nước phát triển",
+      "Ảnh hưởng lớn lao và đa chiều đối với kinh tế toàn cầu, tác động đến tất cả các biến số vĩ mô",
+      "Không tác động đến thương mại và đầu tư"
+    ],
+    "answer": "C",
+    "explain": "Theo Klaus Schwab (Hộp 6.2): CMCN 4.0 \"có ảnh hưởng lớn lao và đa chiều đối với kinh tế toàn cầu... tất cả các biến số vĩ mô ta có thể tính đến như GDP, đầu tư, tiêu dùng, việc làm, thương mại, lạm phát... đều chịu ảnh hưởng.\""
+  },
+  {
+    "q": "Nhờ CMCN 4.0, người tiêu dùng hưởng lợi như thế nào?",
+    "options": [
+      "Phải mua hàng hóa với giá đắt đỏ hơn",
+      "Phải trả nhiều chi phí hơn cho các dịch vụ cơ bản",
+      "Bị giới hạn quyền lựa chọn hàng hóa",
+      "Tiếp cận sản phẩm, dịch vụ chất lượng cao với chi phí thấp hơn"
+    ],
+    "answer": "D",
+    "explain": "\"Từ góc độ tiêu dùng, người dân được hưởng lợi nhờ tiếp cận được với nhiều sản phẩm và dịch vụ mới có chất lượng cao với chi phí thấp hơn.\""
+  },
+  {
+    "q": "Theo Klaus Schwab, Internet, điện thoại thông minh và hàng nghìn ứng dụng đang tạo ra điều gì cho con người?",
+    "options": [
+      "Làm cuộc sống rắc rối và giảm năng suất",
+      "Giam cầm con người vào thế giới ảo",
+      "Giải phóng con người khỏi lao động chân tay nặng nhọc, phát triển sự sáng tạo",
+      "Tăng tỷ lệ mù chữ"
+    ],
+    "answer": "C",
+    "explain": "\"tạo khả năng giải phóng con người khỏi lao động chân tay nặng nhọc để họ có thể phát triển hơn nữa sự sáng tạo trong lao động.\""
+  },
+  {
+    "q": "Để vượt qua thách thức về khoảng cách phát triển lực lượng sản xuất, giáo trình nhấn mạnh sự thích ứng này là nhiệm vụ của ai?",
+    "options": [
+      "Chỉ của Chính phủ",
+      "Chỉ của các tập đoàn công nghệ lớn",
+      "Của toàn dân, mỗi công dân và sinh viên",
+      "Của các nhà đầu tư nước ngoài"
+    ],
+    "answer": "C",
+    "explain": "\"Cần nhấn mạnh rằng, sự thích ứng này không phải là nhiệm vụ của nhà nước hay doanh nghiệp mà là của toàn dân, mỗi công dân, trong đó mỗi sinh viên cần ý thức được những tác động mới để có giải pháp tích cực.\""
+  },
+  {
+    "q": "Nhận định nào sau đây KHÔNG thuộc quan điểm của C. Mác và Ph. Ăngghen về Cách mạng công nghiệp lần thứ nhất?",
+    "options": [
+      "Giai cấp tư sản tạo ra lực lượng sản xuất đồ sộ hơn tất cả các thế hệ trước gộp lại",
+      "Giai cấp tư sản hiện đại là sản phẩm của một quá trình phát triển lâu dài",
+      "Thiên nhiên chế tạo ra máy móc để phục vụ cho sự thống trị của giai cấp tư sản",
+      "Sự phát triển của tư bản cố định là chỉ số cho thấy tri thức xã hội đã chuyển hóa thành lực lượng sản xuất trực tiếp"
+    ],
+    "answer": "C",
+    "explain": "C. Mác khẳng định: \"Thiên nhiên không chế tạo ra máy móc,... Tất cả những cái đó đều là sản phẩm lao động của con người,... đều là sức mạnh đã vật hóa của tri thức\" (trang 208)."
+  },
+  {
+    "q": "Theo giáo trình KTCT 2026, đối với các nước đang phát triển, những đột phá của CMCN 4.0 sẽ làm mất đi những lợi thế sản xuất truyền thống nào?",
+    "options": [
+      "Vốn đầu tư nước ngoài và công nghệ tiên tiến",
+      "Nhân công rẻ, dồi dào và sở hữu nhiều tài nguyên",
+      "Hệ thống chính trị ổn định và thị trường tiêu thụ rộng lớn",
+      "Hạ tầng giao thông và nguồn năng lượng truyền thống"
+    ],
+    "answer": "B",
+    "explain": "Trang 207 ghi rõ: \"Những đột phá của cuộc Cách mạng công nghiệp lần thứ tư sẽ làm mất đi những lợi thế sản xuất truyền thống, đặc biệt là từ các nước đang phát triển như nhân công rẻ, dồi dào hay sở hữu nhiều tài nguyên\"."
+  },
+  {
+    "q": "Theo C. Mác dự báo, theo đà phát triển của đại công nghiệp, việc tạo ra của cải thực tế phụ thuộc chủ yếu vào yếu tố nào?",
+    "options": [
+      "Thời gian lao động và số lượng lao động đã chi phí",
+      "Sức mạnh của những tác nhân được khởi động trong thời gian lao động",
+      "Nguồn tài nguyên thiên nhiên và vị trí địa lý của quốc gia",
+      "Trình độ chung của khoa học, sự tiến bộ kỹ thuật và việc ứng dụng khoa học vào sản xuất"
+    ],
+    "answer": "D",
+    "explain": "Theo dự báo của C. Mác (trang 207-208), việc tạo ra của cải thực tế sẽ ngày càng ít phụ thuộc vào thời gian và số lượng lao động, mà phụ thuộc vào trình độ chung của khoa học, tiến bộ kỹ thuật và ứng dụng khoa học vào sản xuất."
+  },
+  {
+    "q": "CMCN tạo cơ hội cho các nước phát triển hình thành cơ cấu kinh tế mới theo hướng nào?",
+    "options": [
+      "Độc lập tự chủ, tự cung tự cấp và hạn chế giao thương",
+      "Hiện đại, hội nhập quốc tế và hiệu quả cao",
+      "Chuyên môn hóa cao độ vào nông nghiệp và khai khoáng",
+      "Tập trung phát triển công nghiệp nặng và cơ khí chế tạo"
+    ],
+    "answer": "B",
+    "explain": "Trang 208-209 nêu: \"Cách mạng công nghiệp thúc đẩy chuyển dịch cơ cấu kinh tế, hình thành cơ cấu kinh tế mới theo hướng hiện đại, hội nhập quốc tế và hiệu quả cao\"."
+  },
+  {
+    "q": "Từ góc độ tiêu dùng, tác động tích cực của Cách mạng công nghiệp là gì?",
+    "options": [
+      "Người dân buộc phải thay đổi thói quen tiêu dùng liên tục",
+      "Chi phí tiêu dùng tăng cao do sản phẩm chứa hàm lượng công nghệ lớn",
+      "Người dân được hưởng lợi nhờ tiếp cận nhiều sản phẩm, dịch vụ mới chất lượng cao với chi phí thấp hơn",
+      "Thu hẹp sự lựa chọn của người tiêu dùng do sự độc quyền của các tập đoàn công nghệ"
+    ],
+    "answer": "C",
+    "explain": "Trang 209 chỉ rõ: \"Từ góc độ tiêu dùng, người dân được hưởng lợi nhờ tiếp cận được với nhiều sản phẩm và dịch vụ mới có chất lượng cao với chi phí thấp hơn\"."
+  },
+  {
+    "q": "Hiện nay (theo dữ liệu giáo trình), tỷ lệ dân số thế giới chưa được hưởng thành quả từ Cách mạng công nghiệp lần thứ hai (chưa được tiếp cận điện lưới) là bao nhiêu?",
+    "options": [
+      "Khoảng 5%",
+      "Khoảng 10%",
+      "Khoảng 17%",
+      "Khoảng 25%"
+    ],
+    "answer": "C",
+    "explain": "Trang 209 dẫn số liệu của Klaus Schwab (2018): \"Hiện 17% thế giới chưa được hưởng thành quả từ cách mạng công nghiệp lần thứ hai, khi gần 1,3 tỷ người chưa được tiếp cận điện lưới\".",
+    "shuffle": false
+  },
+  {
+    "q": "Có bao nhiêu tỷ người trên thế giới (phần lớn ở các nước đang phát triển) chưa được sử dụng internet (chưa được hưởng thành quả CMCN lần thứ ba)?",
+    "options": [
+      "Gần 1,3 tỷ người",
+      "Khoảng 2 tỷ người",
+      "Khoảng 3 tỷ người",
+      "Khoảng 4 tỷ người (một nửa dân số thế giới)"
+    ],
+    "answer": "D",
+    "explain": "Tương tự câu trên, trang 209 dẫn số liệu: \"Tình trạng với cuộc Cách mạng công nghiệp lần thứ ba cũng vậy, khi có một nửa dân số thế giới, tức là 4 tỷ người, phần lớn ở các nước đang phát triển, chưa được sử dụng internet\".",
+    "shuffle": false
+  },
+  {
+    "q": "Hệ quả tất yếu của quá trình tích tụ và tập trung tư bản dưới tác động của Cách mạng công nghiệp lần thứ nhất là gì?",
+    "options": [
+      "Sự phục hồi của nền sản xuất nhỏ, khép kín",
+      "Sự ra đời của những xí nghiệp có quy mô lớn",
+      "Sự tan rã của các công ty cổ phần",
+      "Sự độc quyền tuyệt đối của khu vực kinh tế nhà nước"
+    ],
+    "answer": "B",
+    "explain": "Trang 209-210: \"Quá trình tích tụ và tập trung tư bản dưới tác động của quy luật giá trị thặng dư và cạnh tranh gay gắt đã đẻ ra những xí nghiệp có quy mô lớn\"."
+  },
+  {
+    "q": "Dưới tác động của cách mạng khoa học và công nghệ, khi sở hữu tư nhân không còn đủ khả năng đáp ứng nhu cầu sản xuất, tư bản buộc phải liên kết lại dưới hình thức nào?",
+    "options": [
+      "Hợp tác xã nông nghiệp",
+      "Doanh nghiệp nhà nước",
+      "Công ty cổ phần",
+      "Công ty hợp danh gia đình"
+    ],
+    "answer": "C",
+    "explain": "Trang 210: \"Tư bản buộc phải liên kết lại dưới hình thức công ty cổ phần và sự phát triển của loại hình công ty này cho phép mở rộng chủ thể sở hữu tư bản ra các thành phần khác của xã hội\"."
+  },
+  {
+    "q": "Cuộc Cách mạng công nghiệp lần thứ hai đã làm thay đổi sức mạnh và tương quan lực lượng giữa các nước đế quốc nào, dẫn đến Chiến tranh thế giới?",
+    "options": [
+      "Làm gia tăng sức mạnh của Anh, Pháp so với Mỹ",
+      "Làm gia tăng sức mạnh của Đức, Ý, Nhật Bản so với Anh, Pháp, Mỹ",
+      "Làm gia tăng sức mạnh của Nga, Trung Quốc so với các nước châu Âu",
+      "Làm suy yếu tất cả các nước tư bản chủ nghĩa"
+    ],
+    "answer": "B",
+    "explain": "Trang 210: \"Cuộc Cách mạng công nghiệp lần thứ hai đã làm thay đổi về sức mạnh và tương quan lực lượng giữa các nước Đức, Ý, Nhật Bản so với các nước Anh, Pháp, Mỹ, làm gia tăng mâu thuẫn... dẫn đến Chiến tranh thế giới thứ nhất... và thứ hai đòi phân chia lại thuộc địa\"."
+  },
+  {
+    "q": "CMCN lần thứ hai đã đẩy nhanh quá trình xã hội hóa sản xuất, thúc đẩy CNTB chuyển biến từ giai đoạn tự do cạnh tranh sang giai đoạn nào?",
+    "options": [
+      "Giai đoạn CNTB nhà nước",
+      "Giai đoạn tự do thương mại",
+      "Giai đoạn độc quyền",
+      "Giai đoạn CNTB tiêu dùng"
+    ],
+    "answer": "C",
+    "explain": "Trang 210-211: \"Cuộc Cách mạng công nghiệp lần thứ hai đã đẩy nhanh quá trình xã hội hóa sản xuất, thúc đẩy chủ nghĩa tư bản chuyển biến từ giai đoạn tự do cạnh tranh sang giai đoạn độc quyền\"."
+  },
+  {
+    "q": "Trong lĩnh vực quản lý doanh nghiệp, tác dụng của việc ứng dụng internet, AI, robot... là gì?",
+    "options": [
+      "Làm tăng chi phí nhân sự và vận hành",
+      "Gây khó khăn cho quá trình ra quyết định",
+      "Quản lý quá trình sản xuất trở nên dễ dàng hơn, nâng cao năng suất lao động",
+      "Tập trung quyền lực vào tay số ít cổ đông lớn"
+    ],
+    "answer": "C",
+    "explain": "Trang 211: \"Việc quản lý quá trình sản xuất của các doanh nghiệp trở nên dễ dàng hơn, thông qua ứng dụng các công nghệ như internet, trí tuệ nhân tạo, mô phỏng, robot...; từ đó tạo điều kiện... nâng cao năng suất lao động\"."
+  },
+  {
+    "q": "Nguyên nhân chính dẫn đến gia tăng bất bình đẳng trong nền kinh tế thị trường dưới tác động của Cách mạng công nghiệp là gì?",
+    "options": [
+      "Sự cạnh tranh không lành mạnh giữa các doanh nghiệp nhỏ",
+      "Việc áp dụng quá nhiều các chính sách an sinh xã hội",
+      "Nạn thất nghiệp và phân hóa thu nhập gay gắt hơn",
+      "Sự cạn kiệt tài nguyên thiên nhiên"
+    ],
+    "answer": "C",
+    "explain": "Trang 211: \"Tuy nhiên, nó lại có tác động tiêu cực đến việc làm và thu nhập. Nạn thất nghiệp và phân hóa thu nhập gay gắt hơn là nguyên nhân chính dẫn đến gia tăng bất bình đẳng...\"."
+  },
+  {
+    "q": "Thành tựu đột phá của CMCN lần thứ ba đã tạo điều kiện chuyển biến các nền kinh tế công nghiệp sang loại hình nền kinh tế nào?",
+    "options": [
+      "Nền kinh tế sinh thái",
+      "Nền kinh tế kế hoạch hóa",
+      "Nền kinh tế tri thức",
+      "Nền kinh tế chia sẻ"
+    ],
+    "answer": "C",
+    "explain": "Trang 212: \"Thành tựu khoa học mang tính đột phá của Cách mạng công nghiệp lần thứ ba đã tạo điều kiện để chuyển biến các nền kinh tế công nghiệp sang nền kinh tế tri thức\"."
+  },
+  {
+    "q": "Kỷ nguyên số với các công nghệ mới cho phép cơ quan công quyền tối ưu hóa hệ thống giám sát và điều hành xã hội theo mô hình nào?",
+    "options": [
+      "\"Nhà nước phúc lợi\" và \"Khu tự trị số\"",
+      "\"Chính phủ điện tử\" và \"Đô thị thông minh\"",
+      "\"Chính phủ mở\" và \"Nông thôn điện tử\"",
+      "\"Quốc gia khởi nghiệp\" và \"Xã hội không tiền mặt\""
+    ],
+    "answer": "B",
+    "explain": "Trang 213: \"các cơ quan công quyền có thể dựa trên hạ tầng công nghệ số để tối ưu hóa hệ thống giám sát và điều hành xã hội theo mô hình “chính phủ điện tử”, “đô thị thông minh”...\"."
+  },
+  {
+    "q": "Làn sóng công nghệ mới giúp doanh nghiệp tạo giá trị gia tăng chủ yếu bằng yếu tố nào?",
+    "options": [
+      "Bằng năng lực tài chính hùng mạnh",
+      "Bằng việc khai thác triệt để tài nguyên khoáng sản",
+      "Bằng lực lượng lao động phổ thông giá rẻ",
+      "Bằng chất lượng sản phẩm (đáp ứng chính xác nhu cầu khách hàng)"
+    ],
+    "answer": "D",
+    "explain": "Trang 214: \"Làn sóng công nghệ mới giúp các doanh nghiệp... tạo giá trị gia tăng bằng chất lượng chứ không phải bằng tài chính, khoáng sản hay lao động phổ thông\"."
+  },
+  {
+    "q": "Theo Báo cáo của Diễn đàn Kinh tế thế giới (2016), lĩnh vực nào sau đây KHÔNG nằm trong danh sách chịu tác động mạnh của CMCN lần thứ tư?",
+    "options": [
+      "Lĩnh vực bán lẻ và nhà máy sản xuất",
+      "Lĩnh vực sản xuất phương tiện vận chuyển",
+      "Khai thác than đá truyền thống",
+      "Lĩnh vực nhà ở, văn phòng và các thành phố"
+    ],
+    "answer": "C",
+    "explain": "Trang 215 liệt kê các lĩnh vực chịu tác động mạnh gồm: bán lẻ, phương tiện vận chuyển, nhà máy sản xuất, nhà ở, văn phòng, các thành phố, môi trường sống, nguồn nhân lực. Khai thác than đá truyền thống không được đề cập là lĩnh vực chịu tác động mạnh nhất."
+  },
+  {
+    "q": "CMCN lần thứ tư làm biến đổi hệ thống sản xuất theo hướng nào?",
+    "options": [
+      "Chuyển sản xuất từ phân cấp sang tập trung hóa cao độ",
+      "Chuyển sản xuất từ tập trung sang phân cấp",
+      "Hạn chế tối đa sự tương tác giữa con người và công nghệ",
+      "Khôi phục lại các dây chuyền sản xuất cơ khí truyền thống"
+    ],
+    "answer": "B",
+    "explain": "Trang 215: \"Cách mạng công nghiệp lần thứ tư làm thay đổi hệ thống sản xuất, chuyển sản xuất từ tập trung sang phân cấp\"."
+  },
+  {
+    "q": "Điểm đặc biệt của CMCN lần thứ tư so với các cuộc cách mạng trước là khả năng hợp nhất ranh giới giữa các lĩnh vực nào?",
+    "options": [
+      "Kỹ thuật số, vật lý và sinh học",
+      "Cơ khí, hóa học và thiên văn học",
+      "Khoa học tự nhiên và khoa học xã hội",
+      "Công nghiệp nhẹ và công nghiệp nặng"
+    ],
+    "answer": "A",
+    "explain": "Trang 215: \"Cách mạng công nghiệp lần thứ tư sẽ có sự hợp nhất về công nghệ, từ đó xóa bỏ ranh giới giữa các lĩnh vực kỹ thuật số, vật lý và sinh học\"."
+  },
+  {
+    "q": "CMCN lần thứ tư đưa kinh tế thế giới vào giai đoạn tăng trưởng dựa chủ yếu vào các động lực không có trần giới hạn nào?",
+    "options": [
+      "Khai thác tài nguyên thiên nhiên và lao động thủ công",
+      "Công nghệ và đổi mới sáng tạo",
+      "Đầu tư công và mở rộng tín dụng",
+      "Nông nghiệp công nghệ cao và công nghiệp nặng"
+    ],
+    "answer": "B",
+    "explain": "Trang 215: \"...đưa kinh tế thế giới bước vào giai đoạn tăng trưởng chủ yếu dựa vào các động lực không có trần giới hạn là công nghệ và đổi mới sáng tạo...\"."
+  },
+  {
+    "q": "Trong CMCN 4.0, bản đồ kinh tế thế giới được \"vẽ lại\" theo xu hướng nào?",
+    "options": [
+      "Gia tăng quyền lực của các quốc gia sở hữu nhiều tài nguyên khoáng sản",
+      "San bằng sự chênh lệch phát triển giữa tất cả các quốc gia",
+      "Suy giảm quyền lực của quốc gia dựa vào khai thác tài nguyên, gia tăng sức mạnh của quốc gia dựa vào công nghệ và đổi mới sáng tạo",
+      "Suy giảm sức mạnh của các quốc gia công nghiệp phát triển, nhường chỗ cho các quốc gia nông nghiệp"
+    ],
+    "answer": "C",
+    "explain": "Trang 215 ghi rõ xu hướng: \"...vẽ lại bản đồ kinh tế thế giới, với sự suy giảm quyền lực của các quốc gia dựa chủ yếu vào khai thác tài nguyên và sự gia tăng sức mạnh của các quốc gia dựa chủ yếu vào công nghệ và đổi mới sáng tạo...\"."
+  },
+  {
+    "q": "Theo Hộp 6.2 (trích sách của Klaus Schwab), những biến số vĩ mô nào của nền kinh tế toàn cầu chịu ảnh hưởng bởi CMCN 4.0?",
+    "options": [
+      "Chỉ GDP và đầu tư",
+      "Chỉ lạm phát và việc làm",
+      "Chỉ thương mại và tiêu dùng",
+      "Tất cả các biến số: GDP, đầu tư, tiêu dùng, việc làm, thương mại, lạm phát..."
+    ],
+    "answer": "D",
+    "explain": "Hộp 6.2 (Trang 216) dẫn lời Klaus Schwab: \"Quả thực, tất cả các biến số vĩ mô ta có thể tính đến như GDP, đầu tư, tiêu dùng, việc làm, thương mại, lạm phát... đều chịu ảnh hưởng\"."
+  },
+  {
+    "q": "Thách thức lớn nhất mà các quốc gia đang phát triển phải đối diện trước tác động tích cực của CMCN 4.0 là gì?",
+    "options": [
+      "Nguy cơ đánh mất bản sắc văn hóa dân tộc",
+      "Khủng hoảng nợ công trầm trọng",
+      "Khoảng cách phát triển về lực lượng sản xuất",
+      "Sự cạn kiệt nguồn tài nguyên thiên nhiên nhanh chóng"
+    ],
+    "answer": "C",
+    "explain": "Trang 216: \"Thách thức lớn nhất là khoảng cách phát triển về lực lượng sản xuất mà các quốc gia phải đối diện\"."
+  },
+  {
+    "q": "Theo giáo trình, quá trình công nghiệp hóa là quá trình chuyển đổi nền sản xuất xã hội dựa trên lao động thủ công sang nền sản xuất dựa chủ yếu trên...?",
+    "options": [
+      "Khai thác tài nguyên thiên nhiên cường độ cao",
+      "Nông nghiệp công nghệ cao",
+      "Dịch vụ thương mại quốc tế",
+      "Lao động bằng máy móc nhằm tạo ra năng suất lao động xã hội cao"
+    ],
+    "answer": "D",
+    "explain": "Khái niệm công nghiệp hóa ở trang 217: \"Công nghiệp hóa là quá trình chuyển đổi nền sản xuất xã hội từ dựa trên lao động thủ công là chính sang nền sản xuất xã hội dựa chủ yếu trên lao động bằng máy móc nhằm tạo ra năng suất lao động xã hội cao\"."
+  },
+  {
+    "q": "Mô hình công nghiệp hóa cổ điển (tiêu biểu là Anh) bắt đầu từ ngành nào?",
+    "options": [
+      "Công nghiệp nặng (cơ khí chế tạo máy)",
+      "Nông nghiệp",
+      "Công nghiệp nhẹ (trực tiếp là ngành dệt)",
+      "Giao thông vận tải"
+    ],
+    "answer": "C",
+    "explain": "Trang 217: \"Công nghiệp hoá ở nước Anh được bắt đầu từ ngành công nghiệp nhẹ, trực tiếp là ngành công nghiệp dệt - ngành đòi hỏi vốn ít, thu lợi nhuận nhanh\"."
+  },
+  {
+    "q": "Nguồn vốn để công nghiệp hóa ở các nước tư bản cổ điển chủ yếu hình thành từ đâu?",
+    "options": [
+      "Vay mượn từ các định chế tài chính quốc tế (như IMF, WB)",
+      "Phát triển nông nghiệp và xuất khẩu nông sản",
+      "Hợp tác công tư và huy động vốn từ nhân dân",
+      "Khai thác lao động làm thuê, phá sản người sản xuất nhỏ và bóc lột thuộc địa"
+    ],
+    "answer": "D",
+    "explain": "Trang 217-218: \"Nguồn vốn để công nghiệp hoá ở các nước tư bản cổ điển chủ yếu do khai thác lao động làm thuê, làm phá sản những người sản xuất nhỏ trong nông nghiệp, đồng thời gắn liền với việc xâm chiếm và cướp bóc thuộc địa\"."
+  },
+  {
+    "q": "Quá trình công nghiệp hóa ở các nước tư bản cổ điển diễn ra trong thời gian trung bình khoảng bao lâu?",
+    "options": [
+      "10 - 20 năm",
+      "20 - 30 năm",
+      "40 - 50 năm",
+      "60 - 80 năm"
+    ],
+    "answer": "D",
+    "explain": "Trang 218: \"Quá trình công nghiệp hoá của các nước tư bản cổ điển diễn ra trong một thời gian tương đối dài, trung bình 60 - 80 năm\".",
+    "shuffle": false
+  },
+  {
+    "q": "Đặc điểm cốt lõi của mô hình công nghiệp hóa kiểu Liên Xô là gì?",
+    "options": [
+      "Ưu tiên phát triển công nghiệp nhẹ để tích lũy vốn",
+      "Đi từ nông nghiệp lên công nghiệp",
+      "Ưu tiên phát triển công nghiệp nặng (cơ khí, chế tạo máy) thông qua kế hoạch hóa tập trung",
+      "Dựa hoàn toàn vào nguồn vốn vay nước ngoài"
+    ],
+    "answer": "C",
+    "explain": "Trang 218: \"Con đường công nghiệp hoá theo mô hình của Liên Xô thường là ưu tiên phát triển công nghiệp nặng... thông qua cơ chế kế hoạch hoá tập trung, mệnh lệnh\"."
+  },
+  {
+    "q": "Một trong những nguyên nhân dẫn đến khủng hoảng và sụp đổ của mô hình CNH kiểu Liên Xô khi tiến bộ KH-KT phát triển là gì?",
+    "options": [
+      "Nguồn vốn đầu tư bị cạn kiệt do viện trợ nước ngoài giảm",
+      "Hệ thống cơ sở vật chất ở trình độ cơ khí hóa không thích ứng được kỹ thuật mới và cơ chế kế hoạch hóa tập trung duy trì quá lâu dẫn đến trì trệ",
+      "Sự cạnh tranh quá mạnh từ hàng hóa của các nước tư bản",
+      "Lực lượng lao động thiếu chuyên môn trầm trọng"
+    ],
+    "answer": "B",
+    "explain": "Trang 218-219: \"...khi tiến bộ khoa học - kỹ thuật ngày càng phát triển, hệ thống cơ sở vật chất - kỹ thuật to lớn ở trình độ cơ khí hoá đã không thích ứng được... cơ chế kế hoạch hoá tập trung mệnh lệnh được duy trì quá lâu đã dẫn đến sự trì trệ\"."
+  },
+  {
+    "q": "Chiến lược công nghiệp hóa của Nhật Bản và các nước NICs (Hàn Quốc, Singapore) là chiến lược gì?",
+    "options": [
+      "Công nghiệp hóa kéo dài, tự cung tự cấp",
+      "Công nghiệp hóa ưu tiên công nghiệp nặng từ ban đầu",
+      "Công nghiệp hóa rút ngắn, đẩy mạnh xuất khẩu, sản xuất thay thế hàng nhập khẩu",
+      "Công nghiệp hóa dựa hoàn toàn vào khai thác khoáng sản"
+    ],
+    "answer": "C",
+    "explain": "Trang 219: \"Chiến lược công nghiệp hoá của các nước này thực chất là chiến lược công nghiệp hoá rút ngắn, đẩy mạnh xuất khẩu, phát triển sản xuất trong nước thay thế hàng nhập khẩu...\"."
+  },
+  {
+    "q": "Nhật Bản và các nước NICs đã sử dụng con đường nào để tiếp thu KH-CN mới, hiện đại?",
+    "options": [
+      "Tự nghiên cứu, chế tạo dần dần từ trình độ thấp lên cao",
+      "Phụ thuộc hoàn toàn vào chuyển giao công nghệ từ nước ngoài",
+      "Kết hợp chiến lược đa tầng: kết hợp công nghệ truyền thống và hiện đại, vừa tự nghiên cứu chế tạo vừa tiếp nhận chuyển giao công nghệ",
+      "Khước từ công nghệ nước ngoài để bảo vệ sản xuất trong nước"
+    ],
+    "answer": "C",
+    "explain": "Trang 220 xác nhận Nhật Bản và NICs sử dụng con đường thứ ba: \"xây dựng chiến lược phát triển khoa học - công nghệ nhiều tầng, kết hợp cả công nghệ truyền thống và công nghệ hiện đại. Kết hợp vừa nghiên cứu chế tạo vừa tiếp nhận chuyển giao...\"."
+  },
+  {
+    "q": "Theo giáo trình, tiêu chuẩn để đánh giá mức độ hiện đại của một nền kinh tế là gì?",
+    "options": [
+      "Tốc độ tăng trưởng GDP",
+      "Cơ sở vật chất - kỹ thuật",
+      "Số lượng doanh nghiệp có vốn đầu tư nước ngoài (FDI)",
+      "Tổng kim ngạch xuất khẩu"
+    ],
+    "answer": "B",
+    "explain": "Trang 221: \"Cơ sở vật chất - kỹ thuật được xem là tiêu chuẩn để đánh giá mức độ hiện đại của một nền kinh tế, nó cũng là điều kiện quyết định để xã hội có thể đạt được một năng suất lao động nào đó\"."
+  },
+  {
+    "q": "Đặc điểm nào sau đây KHÔNG phải là đặc điểm của CNH, HĐH ở Việt Nam hiện nay?",
+    "options": [
+      "CNH, HĐH theo định hướng xã hội chủ nghĩa",
+      "CNH, HĐH gắn với phát triển kinh tế tri thức",
+      "CNH, HĐH thực hiện trong điều kiện nền kinh tế kế hoạch hóa tập trung, tự cung tự cấp",
+      "CNH, HĐH trong bối cảnh toàn cầu hóa và hội nhập kinh tế quốc tế"
+    ],
+    "answer": "C",
+    "explain": "Trang 223 liệt kê các đặc điểm, trong đó đặc điểm đúng là: \"Công nghiệp hoá, hiện đại hoá trong điều kiện kinh tế thị trường định hướng xã hội chủ nghĩa\" chứ không phải kế hoạch hóa tập trung."
+  },
+  {
+    "q": "Để phát triển lực lượng sản xuất, từng bước xây dựng nền kinh tế độc lập tự chủ, quá trình CNH, HĐH đòi hỏi phải xây dựng và phát triển ngành công nghiệp nào mang tính quyết định?",
+    "options": [
+      "Công nghiệp dệt may và da giày",
+      "Công nghiệp sản xuất tư liệu sản xuất (sản xuất máy cái)",
+      "Công nghiệp khai thác khoáng sản và năng lượng",
+      "Công nghiệp chế biến thực phẩm"
+    ],
+    "answer": "B",
+    "explain": "Trang 224: \"...đòi hỏi xây dựng và phát triển ngành công nghiệp sản xuất tư liệu sản xuất (sản xuất máy cái), vì đây là ngành có vị trí quan trọng quyết định cho sự phát triển của các ngành khác\"."
+  },
+  {
+    "q": "V.I. Lênin đã rút ra quy luật cần ưu tiên phát triển ngành nào khi nghiên cứu lý luận về tái sản xuất?",
+    "options": [
+      "Ưu tiên phát triển nông nghiệp để đảm bảo an ninh lương thực",
+      "Ưu tiên phát triển công nghiệp sản xuất hàng tiêu dùng",
+      "Ưu tiên phát triển sản xuất tư liệu sản xuất để chế tạo ra tư liệu sản xuất",
+      "Ưu tiên phát triển ngành dịch vụ tài chính, ngân hàng"
+    ],
+    "answer": "C",
+    "explain": "Trang 224: \"Khi nghiên cứu lý luận về tái sản xuất trong chủ nghĩa tư bản, V.I. Lênin đã rút ra quy luật: cần phải ưu tiên phát triển sản xuất tư liệu sản xuất để chế tạo ra tư liệu sản xuất\"."
+  },
+  {
+    "q": "Tổ chức Hợp tác và Phát triển kinh tế (OECD) đưa ra định nghĩa về Nền kinh tế tri thức vào năm nào?",
+    "options": [
+      "Năm 1985",
+      "Năm 1990",
+      "Năm 1995",
+      "Năm 2000"
+    ],
+    "answer": "C",
+    "explain": "Trang 225: \"Năm 1995, Tổ chức Hợp tác và Phát triển kinh tế (OECD) đưa ra định nghĩa Nền kinh tế tri thức...\".",
+    "shuffle": false
+  },
+  {
+    "q": "Trong nền kinh tế tri thức, tỷ lệ hàm lượng lao động trong sản phẩm sẽ thay đổi như thế nào?",
+    "options": [
+      "Hàm lượng lao động cơ bắp tăng lên, hàm lượng lao động trí óc giảm đi",
+      "Hàm lượng lao động cơ bắp giảm đi vô cùng nhiều, hàm lượng trí óc tăng lên vô cùng lớn",
+      "Cả lao động cơ bắp và lao động trí óc đều giảm mạnh do robot thay thế hoàn toàn",
+      "Tỷ lệ lao động cơ bắp và trí óc được duy trì ở mức cân bằng 50/50"
+    ],
+    "answer": "B",
+    "explain": "Trang 226: \"...hàm lượng lao động cơ bắp, hao phí lao động cơ bắp giảm đi vô cùng nhiều trong khi hàm lượng tri thức, hao phí lao động trí óc tăng lên vô cùng lớn\"."
+  },
+  {
+    "q": "Trong nền kinh tế tri thức, nguồn tài nguyên quan trọng nhất là gì?",
+    "options": [
+      "Dầu mỏ và khoáng sản",
+      "Đất đai và tài nguyên nước",
+      "Lực lượng lao động phổ thông dồi dào",
+      "Thông tin và tri thức"
+    ],
+    "answer": "D",
+    "explain": "Trang 226 nêu đặc điểm của KT tri thức: \"Thông tin trở thành tài nguyên quan trọng nhất của nền kinh tế\"."
+  },
+  {
+    "q": "Chuyển dịch cơ cấu ngành kinh tế theo hướng hiện đại, hiệu quả ở Việt Nam là quá trình như thế nào?",
+    "options": [
+      "Tăng tỷ trọng nông nghiệp, giảm tỷ trọng công nghiệp và dịch vụ",
+      "Tăng tỷ trọng công nghiệp và nông nghiệp, giảm tỷ trọng dịch vụ",
+      "Tăng tỷ trọng công nghiệp và dịch vụ, giảm tỷ trọng nông nghiệp trong GDP",
+      "Giữ nguyên tỷ trọng của 3 ngành công nghiệp, nông nghiệp, dịch vụ ở mức bằng nhau"
+    ],
+    "answer": "C",
+    "explain": "Trang 227-228: \"Chuyển dịch cơ cấu ngành kinh tế theo hướng hiện đại, hiệu quả chính là quá trình tăng tỷ trọng của ngành công nghiệp và dịch vụ, giảm tỷ trọng của ngành nông nghiệp trong GDP\"."
+  },
+  {
+    "q": "Để sẵn sàng thích ứng với tác động của bối cảnh Cách mạng công nghiệp lần thứ tư, Việt Nam cần thực hiện mấy nội dung/nhóm nhiệm vụ chủ yếu?",
+    "options": [
+      "2 nhóm nhiệm vụ",
+      "3 nhóm nhiệm vụ",
+      "4 nhóm nhiệm vụ",
+      "5 nhóm nhiệm vụ"
+    ],
+    "answer": "B",
+    "explain": "Trang 229-230 nêu 3 nội dung chủ yếu: Thứ nhất (hoàn thiện thể chế), Thứ hai (nắm bắt và đẩy mạnh ứng dụng CMCN 4.0), Thứ ba (chuẩn bị các điều kiện cần thiết ứng phó tác động tiêu cực).",
+    "shuffle": false
+  },
+  {
+    "q": "Khâu đột phá trong việc chuẩn bị các điều kiện cần thiết để ứng phó với tác động của CMCN 4.0 ở Việt Nam là gì?",
+    "options": [
+      "Xây dựng các siêu đô thị",
+      "Tập trung phát triển ngành công nghiệp ô tô nội địa",
+      "Coi phát triển và ứng dụng công nghệ thông tin là khâu đột phá",
+      "Mở rộng diện tích đất nông nghiệp công nghệ cao"
+    ],
+    "answer": "C",
+    "explain": "Trang 230: \"Coi phát triển và ứng dụng công nghệ thông tin là khâu đột phá trong Cách mạng công nghiệp lần thứ tư ở Việt Nam\"."
+  },
+  {
+    "q": "Chuyển đổi số nền kinh tế và quản trị xã hội ở Việt Nam bao gồm những nội dung nào?",
+    "options": [
+      "Số hóa các lĩnh vực trọng yếu (năng lượng, hóa chất, điện tử, vật liệu...)",
+      "Số hóa quản trị quốc gia và địa phương",
+      "Tăng hàm lượng khoa học - công nghệ và tỷ trọng giá trị nội địa trong sản phẩm",
+      "Cả A, B, C đều đúng"
+    ],
+    "answer": "D",
+    "explain": "Trang 231 liệt kê đầy đủ các nội dung về chuyển đổi số nền kinh tế và quản trị xã hội bao gồm phát triển các công nghiệp nền tảng, tăng giá trị nội địa và số hóa quản trị quốc gia, địa phương.",
+    "shuffle": false
+  },
+  {
+    "q": "Để thích ứng với tác động của CMCN lần thứ tư, trong việc phát triển nguồn nhân lực chất lượng cao, giải pháp cơ bản đầu tiên là gì?",
+    "options": [
+      "Đổi mới mạnh mẽ và đồng bộ lĩnh vực giáo dục - đào tạo theo hướng coi trọng chất lượng, hiệu quả",
+      "Tăng cường cử sinh viên đi du học nước ngoài",
+      "Giảm thời gian đào tạo đại học xuống còn 2 năm",
+      "Chuyển đổi toàn bộ các trường đại học thành doanh nghiệp nghiên cứu"
+    ],
+    "answer": "A",
+    "explain": "Trang 232 nêu giải pháp (1): \"Đổi mới mạnh mẽ và đồng bộ lĩnh vực giáo dục - đào tạo theo hướng coi trọng chất lượng, hiệu quả và coi trọng phát triển phẩm chất, năng lực của người học\"."
+  },
+  {
+    "q": "Hội nhập kinh tế quốc tế của một quốc gia là quá trình gắn kết nền kinh tế của mình với nền kinh tế thế giới dựa trên cơ sở nào?",
+    "options": [
+      "Sự áp đặt luật chơi từ các nước phát triển",
+      "Sự hy sinh lợi ích quốc gia vì mục tiêu toàn cầu",
+      "Sự chia sẻ lợi ích, đồng thời tuân thủ các chuẩn mực quốc tế chung",
+      "Sự liên minh quân sự và chính trị để chống lại các khối kinh tế khác"
+    ],
+    "answer": "C",
+    "explain": "Trang 233, định nghĩa: \"...dựa trên sự chia sẻ lợi ích, đồng thời tuân thủ các chuẩn mực quốc tế chung\"."
+  },
+  {
+    "q": "Theo J. Stiglitz (Hộp 6.3), Toàn cầu hóa đã mang lại vô số lợi ích tốt cho khu vực nào, nhưng lại không đem lại lợi ích tương xứng ở phần lớn các nơi khác?",
+    "options": [
+      "Các nước Tây Âu",
+      "Các nước Bắc Mỹ",
+      "Các nước Đông Á",
+      "Các nước Nam Mỹ"
+    ],
+    "answer": "C",
+    "explain": "Hộp 6.3 (trang 234): \"Với các nước Đông Á, đã thu được nhiều lợi ích. Nhưng ở phần lớn các nơi khác, toàn cầu hóa không đem lại lợi ích tương xứng\"."
+  },
+  {
+    "q": "Chủ nghĩa tư bản hiện đại đang ráo riết thực hiện ý đồ chiến lược gì trong quá trình toàn cầu hóa?",
+    "options": [
+      "Chuyển giao vô điều kiện công nghệ lõi cho các nước đang phát triển",
+      "Xóa bỏ hoàn toàn nợ nước ngoài cho các nước nghèo",
+      "Biến quá trình toàn cầu hóa thành quá trình tự do hóa kinh tế và áp đặt chính trị theo quỹ đạo tư bản chủ nghĩa",
+      "Xây dựng một thế giới đa cực, bình đẳng tuyệt đối về kinh tế"
+    ],
+    "answer": "C",
+    "explain": "Trang 236: \"...chủ nghĩa tư bản hiện đại với ưu thế về vốn và công nghệ đang ráo riết thực hiện ý đồ chiến lược biến quá trình toàn cầu hoá thành quá trình tự do hoá kinh tế và áp đặt chính trị theo quỹ đạo tư bản chủ nghĩa\"."
+  },
+  {
+    "q": "Hình thức nào sau đây KHÔNG phải là một hình thức của hội nhập kinh tế quốc tế?",
+    "options": [
+      "Ngoại thương và đầu tư quốc tế",
+      "Hợp tác quốc tế và dịch vụ thu ngoại tệ",
+      "Giao lưu văn hóa thuần túy (không gắn với kinh tế)",
+      "Tham gia Khu vực mậu dịch tự do (FTA)"
+    ],
+    "answer": "C",
+    "explain": "Trang 237 nêu các hình thức của hội nhập kinh tế: ngoại thương, đầu tư quốc tế, hợp tác quốc tế, dịch vụ thu ngoại tệ. Giao lưu văn hóa thuần túy không phải là hình thức hội nhập kinh tế trực tiếp."
+  },
+  {
+    "q": "Tác động tiêu cực của hội nhập kinh tế quốc tế đối với các nước đang phát triển như Việt Nam là gì?",
+    "options": [
+      "Nguy cơ chuyển dịch cơ cấu kinh tế bất lợi (tập trung vào ngành sử dụng nhiều tài nguyên, sức lao động)",
+      "Trở thành bãi thải công nghiệp và công nghệ thấp",
+      "Cạn kiệt tài nguyên thiên nhiên và hủy hoại môi trường",
+      "Cả A, B, C đều đúng"
+    ],
+    "answer": "D",
+    "explain": "Trang 240 nêu rõ nguy cơ: \"...thiên hướng tập trung vào các ngành sử dụng nhiều tài nguyên, nhiều sức lao động... Do vậy, dễ trở thành bãi thải công nghiệp và công nghệ thấp, bị cạn kiệt nguồn tài nguyên thiên nhiên và hủy hoại môi trường\".",
+    "shuffle": false
+  },
+  {
+    "q": "Một trong những nguy cơ về văn hóa - xã hội khi hội nhập quốc tế là gì?",
+    "options": [
+      "Tiếng Việt trở thành ngôn ngữ quốc tế",
+      "Bản sắc dân tộc và văn hóa truyền thống Việt Nam bị xói mòn trước sự \"xâm lăng\" của văn hóa nước ngoài",
+      "Mất đi hoàn toàn các lễ hội truyền thống cấp địa phương",
+      "Sự ra đời của nền văn hóa đồng nhất toàn cầu, không còn khác biệt quốc gia"
+    ],
+    "answer": "B",
+    "explain": "Trang 240-241: \"Hội nhập có thể làm gia tăng nguy cơ bản sắc dân tộc và văn hóa truyền thống Việt Nam bị xói mòn trước sự “xâm lăng” của văn hóa nước ngoài\"."
+  },
+  {
+    "q": "Trong nhận thức về hội nhập kinh tế quốc tế, cần coi mặt nào là cơ bản?",
+    "options": [
+      "Mặt tiêu cực (những rủi ro và thách thức)",
+      "Cả mặt tích cực và tiêu cực với tỷ lệ tương đương (50/50)",
+      "Mặt thuận lợi, tích cực là cơ bản",
+      "Chỉ nhìn nhận khía cạnh chính trị, bỏ qua kinh tế"
+    ],
+    "answer": "C",
+    "explain": "Trang 242: \"Nhận thức về hội nhập kinh tế cần phải thấy rõ cả mặt tích cực và tiêu cực... trong đó, cần phải coi mặt thuận lợi, tích cực là cơ bản\"."
+  },
+  {
+    "q": "Trong tiến trình hội nhập, lực lượng nào được coi là \"nòng cốt\"?",
+    "options": [
+      "Nhà nước và các bộ, ban, ngành",
+      "Nông dân và tầng lớp trí thức",
+      "Doanh nghiệp và đội ngũ doanh nhân",
+      "Các tổ chức phi chính phủ (NGOs)"
+    ],
+    "answer": "C",
+    "explain": "Trang 242: \"...hội nhập quốc tế toàn diện là sự hội nhập của toàn xã hội... trong đó doanh nghiệp và đội ngũ doanh nhân sẽ là lực lượng nòng cốt, Nhà nước không thể làm thay...\"."
+  },
+  {
+    "q": "Trong tiến trình hội nhập, lực lượng nào được đặt vào \"vị trí trung tâm\"?",
+    "options": [
+      "Nhà nước",
+      "Người dân",
+      "Doanh nghiệp",
+      "Tổ chức quốc tế"
+    ],
+    "answer": "B",
+    "explain": "Trang 242-243: \"Trong tiến trình hội nhập, người dân sẽ được đặt vào vị trí trung tâm, do đó, hội nhập kinh tế quốc tế phải được coi là sự nghiệp của toàn dân...\"."
+  },
+  {
+    "q": "Khó khăn hiện nay của hầu hết các doanh nghiệp Việt Nam trong quá trình hội nhập là gì?",
+    "options": [
+      "Nhận thức khá mơ hồ, thiếu sự quan tâm và thông tin về hội nhập kinh tế quốc tế",
+      "Quá tự tin vào khả năng cạnh tranh quốc tế",
+      "Tiếp thu công nghệ quá nhanh dẫn đến \"khủng hoảng thừa\" năng lực",
+      "Được nhà nước hỗ trợ tài chính quá mức dẫn đến ỷ lại"
+    ],
+    "answer": "A",
+    "explain": "Trang 244: \"Hầu hết các doanh nghiệp Việt Nam còn nhận thức khá mơ hồ, thiếu sự quan tâm, thiếu thông tin về hội nhập kinh tế quốc tế. Chưa nắm bắt được các luật chơi...\"."
+  },
+  {
+    "q": "Trong xây dựng chiến lược hội nhập kinh tế, yếu tố nào được coi như \"nút thắt\" của nền kinh tế, cản trở cạnh tranh ở nhiều cấp độ?",
+    "options": [
+      "Vị trí địa lý không thuận lợi",
+      "Khung khổ pháp lý, năng lực thể chế, chất lượng nguồn nhân lực",
+      "Nguồn tài nguyên khoáng sản cạn kiệt",
+      "Thiếu sự hợp tác từ các nước trong khối ASEAN"
+    ],
+    "answer": "B",
+    "explain": "Trang 244: \"Những vấn đề mang tính vĩ mô như khung khổ pháp lý, năng lực thể chế, chất lượng nguồn nhân lực như là nút thắt của nền kinh tế, cản trở cạnh tranh ở nhiều cấp độ\"."
+  },
+  {
+    "q": "V.I. Lênin chỉ ra đặc trưng ưu tiên phát triển ngành nào để thực hiện CNH thành công?",
+    "options": [
+      "Công nghiệp hàng tiêu dùng",
+      "Nông nghiệp xuất khẩu",
+      "Ngành sản xuất tư liệu sản xuất",
+      "Dịch vụ lưu trú và du lịch"
+    ],
+    "answer": "C",
+    "explain": "Lặp lại và nhấn mạnh nội dung ở trang 224: \"cần phải ưu tiên phát triển sản xuất tư liệu sản xuất để chế tạo ra tư liệu sản xuất\"."
+  },
+  {
+    "q": "Nền kinh tế tri thức có mấy đặc điểm chủ yếu theo trình bày trong giáo trình (Trang 226-227)?",
+    "options": [
+      "3 đặc điểm",
+      "4 đặc điểm",
+      "5 đặc điểm",
+      "6 đặc điểm"
+    ],
+    "answer": "C",
+    "explain": "Trang 226-227 liệt kê 5 dấu \"+\" tương ứng với 5 đặc điểm chủ yếu của kinh tế tri thức (tri thức là lực lượng SX trực tiếp; cơ cấu đổi nhanh; CNTT phủ khắp; nhân lực tri thức hóa; liên quan toàn cầu hóa).",
+    "shuffle": false
+  },
+  {
+    "q": "Nhận định nào ĐÚNG về vai trò của Nhà nước trong quá trình hội nhập kinh tế quốc tế ở Việt Nam?",
+    "options": [
+      "Nhà nước là chủ thể duy nhất tham gia hội nhập",
+      "Nhà nước làm thay mọi công việc của doanh nghiệp trên thị trường quốc tế",
+      "Nhà nước là chủ thể quan trọng, là người dẫn dắt tiến trình hội nhập và hỗ trợ các chủ thể khác",
+      "Nhà nước không tham gia trực tiếp mà phó mặc hoàn toàn cho thị trường"
+    ],
+    "answer": "C",
+    "explain": "Trang 242: \"Về chủ thể tham gia hội nhập, Nhà nước là một chủ thể quan trọng nhưng không phải là duy nhất. Nhà nước là người dẫn dắt tiến trình hội nhập và hỗ trợ các chủ thể khác...\"."
+  },
+  {
+    "q": "Một trong những nội dung của việc xây dựng chiến lược và lộ trình hội nhập kinh tế phù hợp là phải nghiên cứu kinh nghiệm của các nước nhằm mục đích gì?",
+    "options": [
+      "Copy y nguyên mô hình của họ",
+      "Đúc rút cả bài học thành công và thất bại để tránh sai lầm",
+      "Tìm kiếm viện trợ tài chính",
+      "Tìm cách thao túng thị trường của nước đó"
+    ],
+    "answer": "B",
+    "explain": "Trang 244-245 (Nội dung Ba là): \"...nghiên cứu kinh nghiệm của các nước nhằm đúc rút cả những bài học thành công và thất bại để tránh đi vào những sai lầm mà các nước đã từng phải gánh chịu hậu quả\"."
+  },
+  {
+    "q": "Lộ trình hội nhập cần xác định được các yếu tố nào để tránh \"những cú sốc không cần thiết\"?",
+    "options": [
+      "Các đối thủ cạnh tranh yếu nhất để tiêu diệt",
+      "Thời gian, mức độ, bước đi trong các giai đoạn hội nhập kinh tế",
+      "Nguồn vốn vay lớn nhất có thể nhận được",
+      "Chỉ cần xác định thời điểm bắt đầu gia nhập WTO"
+    ],
+    "answer": "B",
+    "explain": "Trang 245 (Nội dung Sáu là): \"Lộ trình cần phải xác định được các yếu tố thời gian, mức độ, bước đi trong các giai đoạn hội nhập kinh tế và bám sát được tiến triển bên ngoài và bên trong...\"."
+  },
+  {
+    "q": "Trong tiến trình hội nhập, chiến lược hội nhập kinh tế phải có tính chất gì để ứng phó kịp thời với sự biến đổi của thế giới?",
+    "options": [
+      "Cố định, bất biến trong 50 năm",
+      "Bí mật tuyệt đối, không công khai",
+      "Tính mở, điều chỉnh linh hoạt",
+      "Chuyên biệt chỉ cho ngành nông nghiệp"
+    ],
+    "answer": "C",
+    "explain": "Trang 245 (Nội dung Năm là): \"...chiến lược hội nhập kinh tế phải gắn với tiến trình hội nhập toàn diện, đồng thời có tính mở, điều chỉnh linh hoạt để ứng phó kịp thời với sự biến đổi của thế giới...\"."
   }
 ]
