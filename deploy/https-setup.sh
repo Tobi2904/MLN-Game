@@ -40,15 +40,17 @@ fi
 # 2) Cài Caddy từ kho chính thức
 if ! command -v caddy >/dev/null 2>&1; then
   echo "==> Cài Caddy…"
+  # Không hiện bảng hỏi "Which services should be restarted?" (needrestart) giữa chừng
+  APT="$SUDO env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
   $SUDO apt-get update -qq
-  $SUDO apt-get install -y -qq debian-keyring debian-archive-keyring apt-transport-https curl gnupg
+  $APT install -y -qq debian-keyring debian-archive-keyring apt-transport-https curl gnupg
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' \
     | $SUDO gpg --batch --yes --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' \
     | $SUDO tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null
   $SUDO chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg /etc/apt/sources.list.d/caddy-stable.list
   $SUDO apt-get update -qq
-  $SUDO apt-get install -y -qq caddy
+  $APT install -y -qq caddy
 fi
 echo "==> $(caddy version | head -1)"
 
@@ -89,7 +91,9 @@ www.$DOMAIN {
 }
 EOF
 fi
-$SUDO caddy validate --config "$CADDYFILE" --adapter caddyfile >/dev/null
+if ! OUT="$($SUDO caddy validate --config "$CADDYFILE" --adapter caddyfile 2>&1)"; then
+  echo "$OUT"; echo "⚠ Caddyfile không hợp lệ"; rm -f "$CADDYFILE"; exit 1
+fi
 $SUDO cp "$CADDYFILE" /etc/caddy/Caddyfile
 $SUDO chmod 644 /etc/caddy/Caddyfile
 rm -f "$CADDYFILE"
