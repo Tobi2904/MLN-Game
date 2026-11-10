@@ -81,13 +81,11 @@ Script sẽ tự cài Node.js 24 + PM2, tạo file `.env` (mã host ngẫu nhiê
 Lệnh hữu ích: `pm2 logs philo-arena` (xem log) · `pm2 restart philo-arena` · `pm2 status`
 
 ### (Tuỳ chọn) Tên miền + HTTPS
-Nếu có tên miền trỏ về VPS, cài [Caddy](https://caddyserver.com/docs/install) rồi dùng file `/etc/caddy/Caddyfile`:
-```
-game.tenmien.com {
-    reverse_proxy localhost:3000
-}
-```
-Sau đó đặt `PUBLIC_URL=https://game.tenmien.com` trong `.env` và `pm2 restart philo-arena`. HTTPS giúp điện thoại giữ màn hình sáng khi chơi.
+1. Trỏ bản ghi **A** của tên miền (Host `@`) về IP của VPS. Nếu dùng Namecheap thì xoá các bản ghi mặc định *URL Redirect* / *CNAME parkingpage*.
+2. Mở cổng TCP **80** và **443** trong Security List / Firewall của VPS.
+3. Trên VPS: `bash deploy/https-setup.sh tenmien.com`
+
+Script sẽ cài [Caddy](https://caddyserver.com) (tự xin & gia hạn chứng chỉ Let's Encrypt), mở cổng 80/443 trên iptables/ufw, chuyển tiếp về game ở cổng 3000, đặt `PUBLIC_URL=https://tenmien.com` trong `.env` rồi khởi động lại game. HTTPS giúp điện thoại giữ màn hình sáng khi chơi.
 
 ## 3b. CI/CD tự động (GitHub Actions)
 
